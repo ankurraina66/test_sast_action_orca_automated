@@ -1,14 +1,26 @@
-Please invoke the unified HCL AppScan capability "create-application" using the active Local provider.
+The application was not created. AppScan on Cloud returned HTTP 403 Forbidden for `POST /api/v4/Apps`, with the message that the credentials are valid but the account may lack permission for this resource. I made no further attempts and did nothing else.
 
-Create a new test application with:
+**What I ran**
+1. I prepared the write with `create-application` for `MCP_Tool_Test_Dec2026` and the description you gave. The preview matched what you approved: no asset group, and it creates a persistent application record.
+2. I executed it using the approval token from that preparation, because you had already explicitly approved those exact details.
 
-- Name: "MCP_Tool_Test_Dec2026"
-- Description: "Temporary application created to validate the AppScan MCP create-application capability"
+This needed two tools you didn't name, `prepare-appscan-write` and `execute-approved-appscan-write`, which are the required route for this capability. I loaded them with one extra tool lookup.
 
-I explicitly approve creating this test application.
+**Returned application name and ID:** none, since nothing was created.
 
-Return the created application's name and ID, and any other fields returned.
+**Likely cause:** the signed-in user, ankur.raina@hcl.com, is not an admin according to the earlier `tenant-info` call. Their role may not allow creating applications. This is a likely explanation, not a confirmed one.
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Execution metadata**
 
-Do not create a scan, add assets, or perform any other operation. Do not change the provider.
+The write response returned no metadata block, so the following comes from the preparation step.
+```
+Capability: create-application
+Provider used: local
+Backend tool: create-app
+Fallback: no (write operations never fail over)
+Status: error (HTTP 403 Forbidden)
+```
+
+To go further, someone would need to grant this user permission to create applications in AppScan on Cloud, or run this with an account that already has it. The approval token was single-use and has expired, so a retry would need a fresh preparation and your approval. 
+
+The above error could be coming because of the default asset group not provided. If you remember we had faced a similar issue and had decided to pass the default group id implicitly, why is not working then because i think we had done that change? Because I am able to create application via ASoC console.
