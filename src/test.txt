@@ -1,556 +1,114 @@
-appscan-service.ts
+PS C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistant\hcl-appscan-ai-option-a-source-alpha12> npm run release
 
-import type { AppScanMcpConnector, McpTool, McpToolCallResult,  } from "../mcp/connector.js";
-import type { AppScanProvider } from "../config/config.js";
-import { Ajv } from "ajv";
-import type { ErrorObject } from "ajv";
-import { buildToolCatalogue, resolveToolProvider, normalizeCapabilityArguments,  } from "./tool-catalogue.js";
-import type { CapabilityRequest } from "./tool-catalogue.js";
+> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 release
+> node scripts/release.mjs
 
-type ConnectorFactory = (
-    provider: AppScanProvider, ) => AppScanMcpConnector;
 
-export class AppScanService {
-    private activeProvider: AppScanProvider;
-    private operationQueue: Promise < void >  = Promise.resolve();
+[1/10] Clean install of locked development dependencies
 
-    private readonly ajv = new Ajv({
-        allErrors: true,
-        strict: false,
-    });
-
-    constructor(
-        private connector: AppScanMcpConnector,
-        initialProvider: AppScanProvider,
-        private readonly connectorFactory: ConnectorFactory, ) {
-        this.activeProvider = initialProvider;
-    }
-
-    getProvider(): AppScanProvider {
-        return this.activeProvider;
-    }
-
-    private async withLock < T > (
-        operation: () => Promise < T > , ): Promise < T > {
-        const previous = this.operationQueue;
-        let release!: () => void;
-
-        this.operationQueue = new Promise < void > ((resolve) => {
-            release = resolve;
-        });
-
-        await previous;
-
-        try {
-            return await operation();
-        } finally {
-            release();
-        }
-    }
-
-    async connect(): Promise < void > {
-        await this.withLock(() => this.connector.connect());
-    }
-
-    async listTools(): Promise < McpTool[] > {
-        return this.withLock(() => this.connector.listTools());
-    }
-
-    /**
-     * Discover tools from either provider without changing the active provider.
-     * An inactive provider is connected temporarily and always disconnected.
-     */
-    async listProviderTools(
-        provider: AppScanProvider, ): Promise < McpTool[] > {
-        return this.withLock(async() => {
-            if (provider === this.activeProvider) {
-                return this.connector.listTools();
-            }
-
-            const temporaryConnector = this.connectorFactory(provider);
-
-            try {
-                await temporaryConnector.connect();
-                return await temporaryConnector.listTools();
-            } finally {
-                await temporaryConnector.disconnect();
-            }
-        });
-    }
-
-    /**
-     * Discover both backend tool catalogs without switching the active provider.
-     */
-    async compareProviderTools(): Promise < {
-        local: McpTool[];
-        remote: McpTool[];
-    }
-     > {
-        return this.withLock(async() => {
-            const getTools = async(
-                    provider: AppScanProvider, ): Promise < McpTool[] >  => {
-                if (provider === this.activeProvider) {
-                    return this.connector.listTools();
-                }
-
-                const temporaryConnector = this.connectorFactory(provider);
-
-                try {
-                    await temporaryConnector.connect();
-                    return await temporaryConnector.listTools();
-                } finally {
-                    await temporaryConnector.disconnect();
-                }
-            };
-
-            const local = await getTools("local");
-            const remote = await getTools("remote");
-
-            return {
-                local,
-                remote,
-            };
-        });
-    }
-
-    /**
-     * Execute a tool against a specific provider without changing
-     * the currently active provider.
-     */
-    async callProviderTool(
-        provider: AppScanProvider,
-        toolName: string,
-        args: Record < string, unknown >  = {}, ): Promise < McpToolCallResult > {
-        return this.withLock(async() => {
-            // Reuse the active connector when possible.
-            if (provider === this.activeProvider) {
-                return this.connector.callTool(toolName, args);
-            }
-
-            // Connect temporarily to the requested inactive provider.
-            const temporaryConnector = this.connectorFactory(provider);
-
-            try {
-                await temporaryConnector.connect();
-
-                return await temporaryConnector.callTool(
-                    toolName,
-                    args, );
-            } finally {
-                await temporaryConnector.disconnect();
-            }
-        });
-    }
-
-    /**
-     * Execute a read-only unified capability.
-     * Discovers Local and Remote independently, so one unavailable
-     * provider does not prevent execution through the other.
-     * Arguments are normalized and validated against the selected
-     * provider's actual MCP tool schema.
-     */
-    async callCapability(
-        capability: string,
-        args: Record < string, unknown >  = {}, ): Promise < McpToolCallResult > {
-        // Discover both providers independently.
-        const [localResult, remoteResult] = await Promise.allSettled([
-                    this.listProviderTools("local"),
-                    this.listProviderTools("remote"),
-                ]);
-
-        const local =
-            localResult.status === "fulfilled"
-             ? localResult.value
-             : [];
-
-        const remote =
-            remoteResult.status === "fulfilled"
-             ? remoteResult.value
-             : [];
-
-        // Neither provider could be discovered.
-        if (
-            localResult.status === "rejected" &&
-            remoteResult.status === "rejected") {
-            throw new Error(
-                "Unable to discover AppScan tools from either provider. " +
-                "Check the Local and Remote provider configurations and connections.", );
-        }
-
-        // Build the catalogue from whichever providers are available.
-        const catalogue = buildToolCatalogue(local, remote);
-
-        const selected = catalogue.find(
-                (item) => item.capability === capability, );
-
-        if (!selected) {
-            const failures: string[] = [];
-
-            if (localResult.status === "rejected") {
-                failures.push("Local provider discovery failed.");
-            }
-
-            if (remoteResult.status === "rejected") {
-                failures.push("Remote provider discovery failed.");
-            }
-
-            throw new Error(
-`Unsupported or unavailable AppScan capability: ${capability}. ` +
-                (failures.length > 0 ? failures.join(" ") : ""), );
-        }
-
-        if (selected.risk !== "read") {
-            throw new Error(
-`Capability '${capability}' is not read-only. Explicit approval is required.`, );
-        }
-
-        // Prefer Local when available; otherwise use Remote.
-        const resolved = resolveToolProvider(selected, "local");
-
-        // Normalize unified arguments into provider-specific arguments.
-        const request: CapabilityRequest = {
-            ...args,
-            capability,
-        };
-
-        const normalizedArgs = normalizeCapabilityArguments(
-                capability,
-                resolved.provider,
-                request, );
-
-        // Validate against the selected backend's actual MCP schema.
-        const validate = this.ajv.compile(
-                resolved.tool.inputSchema, );
-
-        if (!validate(normalizedArgs)) {
-            const errors = (validate.errors ?? [])
-            .map(
-                (error: ErrorObject) =>
-`${error.instancePath || "/"}: ${error.message ?? "Invalid value"}`, )
-            .join("; ");
-
-            throw new Error(
-`Invalid arguments for ${resolved.tool.name}: ${errors}`, );
-        }
-
-        // Execute without changing the active provider.
-        return this.callProviderTool(
-            resolved.provider,
-            resolved.tool.name,
-            normalizedArgs, );
-    }
-	
-	/**
-     * Validate a write capability and return the exact execution preview.
-     * No AppScan operation is executed here.
-     */
-    async prepareApprovedCapability(
-        capability: string,
-        args: Record<string, unknown> = {},
-    ): Promise<{
-        provider: AppScanProvider;
-        toolName: string;
-        normalizedArgs: Record<string, unknown>;
-    }> {
-        const [localResult, remoteResult] = await Promise.allSettled([
-            this.listProviderTools("local"),
-            this.listProviderTools("remote"),
-        ]);
-
-        const local =
-            localResult.status === "fulfilled" ? localResult.value : [];
-        const remote =
-            remoteResult.status === "fulfilled" ? remoteResult.value : [];
-
-        if (
-            localResult.status === "rejected" &&
-            remoteResult.status === "rejected"
-        ) {
-            throw new Error(
-                "Unable to discover AppScan tools from either provider.",
-            );
-        }
-
-        const catalogue = buildToolCatalogue(local, remote);
-        const selected = catalogue.find(
-            (item) => item.capability === capability,
-        );
-
-        if (!selected) {
-            throw new Error(
-                `Unsupported or unavailable AppScan capability: ${capability}.`,
-            );
-        }
-
-        if (selected.risk !== "write") {
-            throw new Error(
-                `Capability '${capability}' is not a write operation.`,
-            );
-        }
-
-        const resolved = resolveToolProvider(selected, "local");
-
-        const request: CapabilityRequest = {
-            ...args,
-            capability,
-        };
-
-        const normalizedArgs = normalizeCapabilityArguments(
-            capability,
-            resolved.provider,
-            request,
-        );
-
-        const validate = this.ajv.compile(resolved.tool.inputSchema);
-
-        if (!validate(normalizedArgs)) {
-            const errors = (validate.errors ?? [])
-                .map(
-                    (error: ErrorObject) =>
-                        `${error.instancePath || "/"}: ${error.message ?? "Invalid value"}`,
-                )
-                .join("; ");
-
-            throw new Error(
-                `Invalid arguments for ${resolved.tool.name}: ${errors}`,
-            );
-        }
-
-        return {
-            provider: resolved.provider,
-            toolName: resolved.tool.name,
-            normalizedArgs,
-        };
-    }
-
-    /**
-     * Execute a previously prepared write capability.
-     * The provider and backend tool must match the approved preview.
-     */
-    async callApprovedCapability(
-        capability: string,
-        args: Record<string, unknown>,
-        expectedProvider: AppScanProvider,
-        expectedToolName: string,
-    ): Promise<McpToolCallResult> {
-        const preview = await this.prepareApprovedCapability(
-            capability,
-            args,
-        );
-
-        if (
-            preview.provider !== expectedProvider ||
-            preview.toolName !== expectedToolName
-        ) {
-            throw new Error(
-                "The AppScan provider or backend tool has changed since approval. " +
-                "The operation was not executed. Prepare it again and obtain approval.",
-            );
-        }
-
-        return this.callProviderTool(
-            expectedProvider,
-            expectedToolName,
-            preview.normalizedArgs,
-        );
-    }
-
-    async callTool(
-        name: string,
-        args: Record < string, unknown >  = {}, ): Promise < McpToolCallResult > {
-        return this.withLock(() => this.connector.callTool(name, args));
-    }
-
-    async switchProvider(
-        provider: AppScanProvider, ): Promise < {
-        provider: AppScanProvider;
-        toolCount: number;
-    }
-     > {
-        return this.withLock(async() => {
-            if (provider === this.activeProvider) {
-                return {
-                    provider: this.activeProvider,
-                    toolCount: (await this.connector.listTools()).length,
-                };
-            }
-
-            const previousConnector = this.connector;
-            let nextConnector: AppScanMcpConnector | undefined;
-
-            try {
-                nextConnector = this.connectorFactory(provider);
-                await nextConnector.connect();
-
-                const tools = await nextConnector.listTools();
-
-                if (tools.length === 0) {
-                    throw new Error(
-`The ${provider} AppScan provider returned no tools.`, );
-                }
-
-                // Activate only after connecting and validating the new provider.
-                this.connector = nextConnector;
-                this.activeProvider = provider;
-
-                try {
-                    await previousConnector.disconnect();
-                } catch (error) {
-                    // The new provider is active; report cleanup failure without
-                    // incorrectly rolling back a successful switch.
-                    console.error(
-                        "The previous AppScan connector could not be cleanly disconnected.",
-                        error instanceof Error
-                         ? error.message
-                         : "Unknown error", );
-                }
-
-                return {
-                    provider,
-                    toolCount: tools.length,
-                };
-            } catch (error) {
-                if (nextConnector && nextConnector !== this.connector) {
-                    try {
-                        await nextConnector.disconnect();
-                    } catch {
-                        // Preserve the original connection or validation error.
-                    }
-                }
-
-                throw new Error(
-`Could not switch to the ${provider} AppScan provider: ${
-                    error instanceof Error
-                     ? error.message
-                     : "Unknown error"
-}`, );
-            }
-        });
-    }
-
-    async findToolByNames(
-        names: string[], ): Promise < McpTool | undefined > {
-        return this.withLock(async() => {
-            const tools = await this.connector.listTools();
-
-            const normalizedNames = new Set(
-                    names.map((name) => name.toLowerCase()), );
-
-            return tools.find((tool) =>
-                normalizedNames.has(tool.name.toLowerCase()), );
-        });
-    }
-
-    async hasAvailableTool(
-        names: string[],
-        expectedProvider ?  : AppScanProvider, ): Promise < boolean > {
-        return this.withLock(async() => {
-            if (
-                expectedProvider !== undefined &&
-                this.activeProvider !== expectedProvider) {
-                throw new Error(
-                    `Provider mismatch: expected ${expectedProvider}, ` + 
-`but active provider is ${this.activeProvider}.`, );
-            }
-
-            const tools = await this.connector.listTools();
-
-            const normalizedNames = new Set(
-                    names.map((name) => name.toLowerCase()), );
-
-            return tools.some((tool) =>
-                normalizedNames.has(tool.name.toLowerCase()), );
-        });
-    }
-
-    async callFirstAvailableTool(
-        names: string[],
-        args: Record < string, unknown >  = {},
-        expectedProvider ?  : AppScanProvider, ): Promise < McpToolCallResult > {
-        return this.withLock(async() => {
-            if (
-                expectedProvider !== undefined &&
-                this.activeProvider !== expectedProvider) {
-                throw new Error(
-`Provider mismatch: this operation was prepared for ${expectedProvider}, but the active provider is ${this.activeProvider}. The operation was not executed.`, );
-            }
-
-            // Discovery and execution use the same connector while holding the lock.
-            const tools = await this.connector.listTools();
-
-            const normalizedNames = new Set(
-                    names.map((name) => name.toLowerCase()), );
-
-            const tool = tools.find((item) =>
-                    normalizedNames.has(item.name.toLowerCase()), );
-
-            if (!tool) {
-                throw new Error(
-`The active ${this.activeProvider} AppScan provider does not support this operation. Expected one of: ${names.join(", ")}.`, );
-            }
-
-            return this.connector.callTool(tool.name, args);
-        });
-    }
-
-    async callFirstAvailableToolIfSupported(
-        names: string[],
-        args: Record < string, unknown >  = {},
-        expectedProvider ?  : AppScanProvider, ): Promise < McpToolCallResult > {
-        return this.withLock(async() => {
-            if (
-                expectedProvider !== undefined &&
-                this.activeProvider !== expectedProvider) {
-                throw new Error(
-                    `Provider mismatch: this operation was prepared for ${expectedProvider}, ` + 
-`but the active provider is ${this.activeProvider}. The operation was not executed.`, );
-            }
-
-            const tools = await this.connector.listTools();
-
-            const normalizedNames = new Set(
-                    names.map((name) => name.toLowerCase()), );
-
-            const tool = tools.find((item) =>
-                    normalizedNames.has(item.name.toLowerCase()), );
-
-            if (!tool) {
-                throw new Error(
-                    `The active ${this.activeProvider} AppScan provider does not support this operation. ` + 
-`Expected one of: ${names.join(", ")}.`, );
-            }
-
-            return this.connector.callTool(tool.name, args);
-        });
-    }
-
-    async disconnect(): Promise < void > {
-        await this.withLock(() => this.connector.disconnect());
-    }
-
-    async findApplicationDiscoveryTool(): Promise < McpTool | undefined > {
-        return this.withLock(async() => {
-            const tools = await this.connector.listTools();
-
-            return tools.find((tool) =>
-                /^(get[_-]apps|list[_-]applications)$/i.test(tool.name), );
-        });
-    }
-
-    async discoverApplications(
-        args: Record < string, unknown >  = {}, ): Promise < McpToolCallResult > {
-        return this.withLock(async() => {
-            const tools = await this.connector.listTools();
-
-            const tool = tools.find((item) =>
-                    /^(get[_-]apps|list[_-]applications)$/i.test(item.name), );
-
-            if (!tool) {
-                throw new Error(
-                    "The configured AppScan MCP server does not expose a recognized application discovery tool.", );
-            }
-
-            return this.connector.callTool(tool.name, args);
-        });
-    }
+added 137 packages, and audited 138 packages in 5s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+[2/10] Audit dependencies (fail on any reported vulnerability)
+found 0 vulnerabilities
+
+[3/10] Run unit tests
+
+> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 test
+> vitest run
+
+
+ RUN  v5.0.3 C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistant/hcl-appscan-ai-option-a-source-alpha12
+
+ ✓ tests/unit/config.test.ts (23 tests) 9ms
+ ✓ tests/unit/tool-catalogue.test.ts (14 tests) 9ms
+ ✓ tests/unit/remote-http-connector.test.ts (12 tests) 67ms
+ ✓ tests/unit/marketplace-package.test.ts (5 tests) 8ms
+ ✓ tests/unit/mcpb-manifest.test.ts (6 tests) 12ms
+ ✓ tests/unit/claude-desktop-detection.test.ts (12 tests) 15ms
+ ❯ tests/unit/appscan-service-factory.test.ts (4 tests | 1 failed) 19ms
+   ✓ createAppScanService (3)
+     ✓ loads configuration and creates the connector 6ms
+     ✓ constructs the service with the created connector 2ms
+     ✓ supports local provider configuration 1ms
+   ❯ createAppScanService in Claude Desktop MCPB mode (1)
+     × uses host-injected sensitive configuration without reading shared HCL settings or credentials 8ms
+ ✓ tests/unit/client-detection.test.ts (15 tests) 11ms
+ ✓ tests/unit/claude-desktop-config.test.ts (8 tests) 11ms
+ ✓ tests/unit/local-stdio-connector.test.ts (11 tests) 19ms
+ ✓ tests/unit/appscan-url.test.ts (3 tests) 8ms
+ ✓ tests/unit/mcpb-runtime-assets.test.ts (9 tests) 15ms
+ ✓ tests/unit/connector-factory.test.ts (4 tests) 11ms
+ ✓ tests/unit/app-config-store.test.ts (1 test) 6ms
+ ✓ tests/unit/claude-code-registration.test.ts (5 tests) 12ms
+ ✓ tests/unit/index.test.ts (1 test) 5ms
+ ✓ tests/unit/mcpb-runtime-config.test.ts (9 tests) 17ms
+ ✓ tests/unit/update-manager.test.ts (9 tests) 104ms
+ ✓ tests/unit/scan-lifecycle.test.ts (42 tests) 34ms
+stderr | tests/unit/appscan-service.test.ts > AppScanService > falls back from Local to Remote for a read when Local transport is unavailable
+[AppScan] local provider unavailable for read capability 'applications'; attempting remote fallback. Error: Connection closed: ECONNRESET
+
+ ✓ tests/unit/appscan-service.test.ts (43 tests) 156ms
+ ✓ tests/unit/connection-test.test.ts (7 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/appscan-service-factory.test.ts > createAppScanService in Claude Desktop MCPB mode > uses host-injected sensitive configuration without reading shared HCL settings or credentials
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/unit/appscan-service-factory.test.ts:132:39
+    130|     try {
+    131|       createAppScanService();
+    132|       expect(mockReadAppSettings).not.toHaveBeenCalled();
+       |                                       ^
+    133|       expect(mockReadAppScanCredentials).not.toHaveBeenCalled();
+    134|       expect(mockLoadConfig).toHaveBeenCalledWith(expect.objectContaining({ HCL_APPSCAN_MCPB_MODE: "true" }), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  1 failed | 242 passed (243)
+   Start at  11:21:11
+   Duration  1.39s (transform 64%, import 25%, tests 7%, worker 3%)
+
+  Transform  transforming modules took 5.02s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node.exe C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node_modules\npm\bin\npm-cli.js test
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at npm (file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistant/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:22:5)
+    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistant/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:35:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 6676,
+  stdout: null,
+  stderr: null
 }
+
+Node.js v22.21.1
