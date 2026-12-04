@@ -1,5 +1,131 @@
-Please invoke the HCL AppScan AI Coding Assistants tool "list-provider-tools" for the Local STDIO provider.
+I called `list-provider-tools` for the Local STDIO provider and executed nothing else. It discovered 14 tools, and the active provider was not changed. Tool names and descriptions below are verbatim from the response. For the two largest tools, `get-reports` and `create-scan`, I listed the parameters compactly instead of copying every parameter description.
 
-Return the exact tool names and complete descriptions from the tool response, including input parameters and required fields if available.
+My earlier list was built from the unified-facade catalog, so some names were wrong. The backend names are `get-server-info`, `get-tenant-info` and `get-issues`, not `appscan-server-info` and the like. The backend also has `update-issues`, `update-fix-groups`, `get-reports` and `create-scan`, which I had not listed.
 
-Do not infer descriptions from tool names. Do not execute any listed tools yet. This is only an inventory request.
+## Read-only tools
+
+**get-server-info**
+- Description: Retrieve non-sensitive AppScan MCP server runtime details such as API base URL, timeout settings, retry configuration, and whether credentials are configured. Use this for environment validation and troubleshooting before running scan or issue-management workflows.
+- Parameters: none.
+
+**get-tenant-info**
+- Description: Fetch organization-level tenant details, subscription metadata, and current user context from AppScan on Cloud. Use this when you need to confirm account scope, subscription capacity, admin context, or basic onboarding diagnostics.
+- Parameters: none.
+
+**get-apps**
+- Description: List AppScan applications and return identifiers required by downstream tools. Use filter only for a selector grounded in the user's request, not an inferred project folder name; results include matching totals and whether the result is complete. Select implicitly only when an explicit selector yields exactly one match in a complete result. An unfiltered singleton, unknown total, or top limit is not sufficient. A selector with no matches also returns an unfiltered list of other available applications. When selection is unresolved, show the actual application names and IDs alongside Create a new application and Enter another application name or ID, then wait for the user's choice. Never replace the choices with a create-only yes/no question.
+- Parameters (none required): `filter` (string, OData filter expression), `top` (number, number of records to return).
+
+**get-scans**
+- Description: List scans in AppScan and return scan metadata, application IDs, matching totals, and result completeness. Use filter only for a selector grounded in the user's request. Select implicitly only when an explicit selector yields exactly one match in a complete result; an unfiltered singleton, unknown total, or top limit is not sufficient. Ask the user when the target is missing or ambiguous.
+- Parameters (none required): `filter` (string, OData filter), `top` (number).
+
+**get-issues**
+- Description: Retrieve security issues for an explicitly identified application ID (typically discovered via get-apps). If the app is not established in the current conversation, ask the user to identify it; do not choose an arbitrary or unfiltered singleton. Issue filters narrow findings, not the application target.
+- Required: `appId` (string, from get-apps).
+- Optional:
+  - `filter` (string, OData filter, e.g. `Severity eq 'High'` or `Status eq 'Open'`)
+  - `top` (number, default 100, max 5000)
+  - `applyPolicies` (enum `None` | `All` | `Select`, default `None`)
+
+**get-scan-issues**
+- Description: Retrieve security issues for an explicitly identified scan ID (typically discovered via get-scans). If the scan is not established in the current conversation, ask the user to identify it; a scan selector can be used only when it yields exactly one match in a complete result. Issue filters narrow findings, not the scan target.
+- Required: `scanId` (string, from get-scans).
+- Optional: `filter` (string, OData filter), `top` (number, default 100, max 5000).
+
+**get-fix-groups**
+- Description: List fix groups for an explicitly identified scope and scopeId (Application, Scan, or ScanExecution). Ask the user to identify or confirm the target when scope or ID is missing or ambiguous; never select an arbitrary target.
+- Required: `scope` (enum `Application` | `Scan` | `ScanExecution`), `scopeId` (string, UUID).
+- Optional:
+  - `applyPolicies` (enum `None` | `All` | `Select`)
+  - `selectPolicyIds` (string array, used when applyPolicies is `Select`)
+  - `locale` (string, defaults to en-US)
+  - `top` (number, up to 5000, default 100)
+  - `skip` (number)
+  - `filter`, `select`, `orderby`, `expand`, `apply` (strings, OData expressions)
+  - `count` (boolean, include total count)
+
+**get-issue-details**
+- Description: Fetch full details for a single security issue by issueId, including extended metadata needed for investigation and remediation planning. Use this after listing issues when you need deeper context before changing status or generating targeted reports.
+- Required: `issueId` (string).
+
+**get-asset-groups**
+- Description: Retrieve available asset groups (organizational units) used to classify and govern applications in AppScan. Use this before create-app when application ownership or placement must align to a specific asset group.
+- Parameters: none.
+
+## Tools that can change state
+
+I have not called any of these. Their descriptions say approval is required, or they are write or scan tools.
+
+**create-app**
+- Description: Create a new application in AppScan. Use only after the user explicitly approves application creation. Do not call this tool to guess or unblock a missing appId during create-scan.
+- Required: `name` (string).
+- Optional: `description`, `assetGroupId`, `confirmToken` (one-time token from the tool's preview flow).
+
+**update-issues**
+- Description: Update AppScan issues in an explicitly identified scope and scopeId. Supports single-issue updates or filtered scope updates. Do not infer the target from issue filters; ask when missing or ambiguous, and do not provide conflicting scope, appId, or scanId values. Approval is required before changes. AppScan cannot store a comment without a status value, and when the user asks only to add a comment you must send the issue's current status so the status is preserved. A successful response means the write was applied: the returned count reports status transitions only, so a count of 0 is not a failure and must never trigger a retry. Never re-send the same update through another tool or scope; call this tool again only when the user explicitly wants a duplicate (allowDuplicate=true) or when an error confirms the request was rejected before being applied. Report the target scope, issue IDs, the comment result, and whether the status changed.
+- Required: none.
+- Optional:
+  - `scope` (enum `Application` | `Scan` | `ScanExecution`)
+  - `scopeId`, `appId`, `scanId`, `issueId` (UUID strings)
+  - `status` (enum `Open` | `InProgress` | `Reopened` | `Noise` | `Passed` | `Fixed` | `New`)
+  - `comment`, `externalId`, `odataFilter` (strings)
+  - `applyPolicies` (enum `None` | `All` | `Select`)
+  - `selectPolicyIds` (string array)
+  - `confirmToken` (string)
+  - `allowDuplicate` (boolean)
+
+**update-fix-groups**
+- Description: Update a fix group within an explicitly identified scope and scopeId (Application, Scan, or ScanExecution). Ask when the target is missing or ambiguous; never infer or choose a scope arbitrarily. Approval is required before changes.
+- Required: `scope`, `scopeId`, `fixGroupId`, `status` (same enum as above), `stickyStatus` (boolean; when true, the status applies to all issues in the fix group, including future issues).
+- Optional: `comment`, `applyPolicies`, `selectPolicyIds`, `confirmToken`.
+
+**get-reports**
+- Description: List AppScan reports, create Security/Issues/Regulation/License/SBOM reports, and download generated report files. For create, supply the explicit scope and target ID (scanExecutionId for ScanExecution and SBOM); for download, supply reportId. Never extract the first UUID from prose or guess a scope. Ask the user when the target is missing or ambiguous. Approval is required before report creation.
+- It is read-only only for the `list` operation. `create` needs approval, and `download` writes a file to disk.
+- Required: `prompt` (string, a natural-language request; target IDs go in separate parameters).
+- Optional, core:
+  - `operation` (enum `list` | `create` | `download`)
+  - `reportType` (enum `Security` | `Issues` | `Regulation` | `License` | `Sbom`)
+  - `scope` (enum `Application` | `Scan` | `ScanExecution`)
+  - `id`, `reportId`, `scanExecutionId` (UUIDs)
+  - `outputDir`, `top`, `odataFilter`, `title`, `notes`, `locale`
+  - `applyPolicies`, `selectPolicyIds` (UUID array)
+  - `reportFileType` (enum `Pdf` | `Html` | `Xml` | `Csv` | `Sarif`)
+  - `confirmToken`
+- Optional, report sections (booleans): `applicationDetails`, `coverPage`, `summary`, `details`, `discussion`, `overview`, `tableOfContent`, `history`, `coverage`, `minimizeDetails`, `articles`, `applicationCustomFields`, `issueCustomFields`.
+- Optional, regulation and SBOM:
+  - `regulationReportType` (string; required for regulation reports, e.g. `OwaspTop10_2021` or `PCI`)
+  - `sbomFormat` (enum `SPDX_Json` | `CycloneDx_Json`)
+  - `fileName`, `documentName`, `organizationName`, `creatorName`
+  - `creatorEmail` (email format)
+
+**create-scan**
+- Description: SAST scanMode defaults to auto; source-code-only and build-output are explicit alternatives. Mixed/unknown targets require a narrower scope or explicit choice. SAST never runs project builds: prepare Java/.NET artifacts or a supported Windows C/C++ solution first. An AI with terminal tools may run a separately approved project build, verify it, then call create-scan. Never downgrade to source-only after build failure without explicit user choice. buildBeforeScan is SCA-only. Create or start an HCL AppScan scan for a local project (SAST/SCA) or a URL target (DAST). Supports the personalScan option for all three scan types (defaults to false). Use this whenever the user asks to create, start, or run a scan. Interpret natural-language preferences instead of asking the user for tool fields: phrases such as 'keep', 'preserve', or 'retain the artifacts/logs/IRX/config' mean conserveFiles=true; phrases such as 'debug', 'verbose', 'full logs', or 'troubleshoot' mean detailedLogs=true and conserveFiles=true; a user-provided folder for saved artifacts becomes workDir. If appId is missing, stop and resolve the app first. Reuse an ID explicitly established in the current conversation; otherwise, use a user-provided app selector and continue only if get-apps returns exactly one match in a complete result. If no selector is provided, a name has no match, or results are ambiguous/incomplete, show actual existing application names and IDs from get-apps together with Create a new application and Enter another application name or ID; wait for the user's choice. Fetch an unfiltered list if no candidates are available from the failed lookup. Never ask only whether to create a new app, infer an app selector from the project folder, or select an unfiltered singleton automatically. Never invent or retain an app selection across chats. Explicit approval is required unless the server operator has set APPSCAN_CREATE_SCAN_SKIP_ELICITATION=true to pre-authorize create-scan for automation. That setting skips elicitation and confirmToken only for this tool; application selection and input validation still apply.
+- Required fields: none in the schema. The description says `appId` must be resolved first, and `targetDir` is required for SAST/SCA scans.
+- Parameters (types and defaults):
+  - `appId` (UUID)
+  - `scanName` (string, 1–1024 characters)
+  - `targetDir`, `configFile`, `workDir` (strings)
+  - `scanType` (enum `SAST` | `SCA` | `DAST`, default `SAST`)
+  - `scanMode` (enum `auto` | `source-code-only` | `build-output`, default `auto`, SAST only)
+  - `scanUrl` (URI, required for DAST)
+  - `networkType` (enum `public` | `private`, default `public`)
+  - `presenceId` (string, required for DAST with a private network)
+  - `loginMethod` (enum `None` | `Required` | `Record`, default `None`)
+  - `loginUser`, `loginPassword` (required for DAST when `loginMethod` is `Required`)
+  - `loginSequenceFileId` (required for DAST when `loginMethod` is `Record`)
+  - `optimization` (enum `Fast` | `Normal` | `Thorough`, default `Fast`, DAST)
+  - `suspend` (boolean, default false)
+  - `personalScan` (boolean, default false)
+  - `fullyAutomatic` (boolean, default true)
+  - `locale` (string, default en-US)
+  - `comment` (string, max 2048 characters)
+  - `wait` (boolean, default true)
+  - `buildBeforeScan` (boolean, default false, SCA only)
+  - `scanLevel` (enum `fast` | `normal` | `thorough`, default `normal`)
+  - `scanSecrets` (boolean, default true)
+  - `scanThirdParty` (boolean, default false)
+  - `maxWaitMinutes` (integer, 1–720, default 120)
+  - `detailedLogs`, `conserveFiles`, `includeProgressTranscript` (booleans, default false)
+  - `confirmToken` (string)
