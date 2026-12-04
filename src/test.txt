@@ -1,19 +1,1 @@
-The `asset-groups` call succeeded on the Local provider with no fallback. It was read-only, and I created and modified nothing.
 
-**Result**
-- **Asset-group count:** 1
-- **Complete:** the tool did not provide completeness information. It said "Found 1 asset group(s)" and the call takes no filter or paging parameters.
-
-| Name | ID | Description |
-|---|---|---|
-| DEFAULT_ASSET_GROUP | 32e36587-ff35-4170-b9e5-184ca3ef1f48 | No description |
-
-**Execution metadata**
-
-```
-Capability: asset-groups
-Provider used: local
-Backend tool: get-asset-groups
-Fallback: no
-Status: success
-```
