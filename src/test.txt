@@ -1,1 +1,12 @@
+Please invoke the HCL AppScan MCP capability "issue-details" using the active Local STDIO provider.
 
+Use this explicit issue ID:
+"aaf11e5e-7fe9-f111-91f2-0022484f5045"
+
+Retrieve the details for this issue.
+
+Return the issue's available details, including its description, severity, status, location, remediation guidance, and any related identifiers, if provided by the tool.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is read-only. Do not update the issue, change the provider, or invoke any other tools.
