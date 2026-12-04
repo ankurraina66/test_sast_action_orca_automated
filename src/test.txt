@@ -1,1 +1,7 @@
+Please invoke the HCL AppScan MCP capability "scans" using the active Local STDIO provider.
 
+Retrieve the scans list without a filter. Return the actual scan names and IDs, associated application IDs, matching total, and whether the result is complete.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+Do not create, start, or modify any scan. Do not change the provider or invoke any other tools.
