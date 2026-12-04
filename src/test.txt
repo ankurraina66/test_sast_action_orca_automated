@@ -1,12 +1,25 @@
-Please invoke the HCL AppScan MCP capability "scan-issues" using the active Local STDIO provider.
+The `scan-issues` call succeeded on the Local provider with no fallback. It was read-only, and I updated nothing.
 
-Use this explicit scan ID:
-"7a42ff6f-266c-407e-a884-b9d7a20f8466"
+**Result for scan `SmokeTest_SAST_SpringBoot_RESTful` (7a42ff6f-266c-407e-a884-b9d7a20f8466)**
+- **Issue count:** 1
+- **Complete:** the tool did not give a total or completeness flag. It said "Found 1 issue(s)", and with `top` 100 the limit didn't truncate anything.
 
-Retrieve the issues for this scan with no issue filter and a top limit of 100.
+**Issue**
 
-Return the issue count, relevant issue identifiers and statuses, and whether the result is complete.
+| Field | Value |
+|---|---|
+| Issue type | Authentication.Credentials.Unprotected |
+| Issue ID | aaf11e5e-7fe9-f111-91f2-0022484f5045 |
+| Severity | High |
+| Status | Open |
+| Location | `org\apache\catalina\util\ServerInfo.properties:17` |
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Execution metadata**
 
-This is read-only. Do not update issues, change the provider, or invoke any other tools.
+```
+Capability: scan-issues
+Provider used: local
+Backend tool: get-scan-issues
+Fallback: no
+Status: success
+```
