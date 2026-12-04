@@ -1,15 +1,15 @@
-Please invoke the unified HCL AppScan capability "reports" using the active Local provider.
+The `reports` list was not executed. The tool refused with "Capability 'reports' is not read-only. Explicit approval is required." No report was listed, created or downloaded, and nothing was changed.
 
-Use:
+`reports` is classed as "mixed" risk because the same tool also creates and downloads reports. The generic read route, `execute-appscan-read`, therefore rejects it even for the `list` operation. I stopped there and did not try a workaround.
 
-- Operation: "list"
-- Prompt: "List available AppScan reports"
-- Top: 100
+I used `execute-appscan-read` because it was the only route I found that can call the `reports` capability. There's no dedicated read-only wrapper for it, as there is for `scans` or `issues`. I loaded it, and one call was refused.
 
-Do not provide an application scope or application ID, because the list operation does not support application-scoped filtering.
+**Report count, identifiers, names, types and completeness:** none, since no data was returned.
 
-Return the report count, report identifiers, names and types if provided, and whether the result is complete.
+**Execution metadata:** the error returned no metadata block, so nothing reports the provider, backend tool, fallback or status. The call was rejected before routing, so I can't confirm that the Local provider or `get-reports` was reached.
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Options**
+1. **Approve a write-capable route:** the error suggests the approved route is `prepare-appscan-write`, but that tool only supports `create-application`, `update-issues` and `update-fix-groups`. It doesn't list `reports`, so it probably isn't a path for this.
+2. **Use the web portal:** report listing is available in the AppScan on Cloud portal.
 
-This is strictly the read-only list operation. Do not create reports, download reports, change the provider, or invoke any other tools.
+I haven't pursued either option because you limited this to a read-only call. Tell me if you want me to try one.
