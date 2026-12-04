@@ -1,3 +1,5 @@
+again some tests failed. Make sure there are no test failures and type check errors:
+
 PS C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12> npm run release
 
 > hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 release
@@ -6,7 +8,7 @@ PS C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-a
 
 [1/10] Clean install of locked development dependencies
 
-added 137 packages, and audited 138 packages in 4s
+added 137 packages, and audited 138 packages in 5s
 
 46 packages are looking for funding
   run `npm fund` for details
@@ -24,165 +26,89 @@ found 0 vulnerabilities
 
  RUN  v5.0.3 C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12
 
- ✓ tests/unit/mcpb-manifest.test.ts (6 tests) 7ms
- ✓ tests/unit/tool-catalogue.test.ts (14 tests) 11ms
- ✓ tests/unit/marketplace-package.test.ts (5 tests) 12ms
- ✓ tests/unit/claude-desktop-detection.test.ts (12 tests) 12ms
- ✓ tests/unit/config.test.ts (23 tests) 12ms
- ✓ tests/unit/remote-http-connector.test.ts (12 tests) 69ms
- ✓ tests/unit/claude-desktop-config.test.ts (8 tests) 9ms
- ✓ tests/unit/client-detection.test.ts (15 tests) 12ms
- ✓ tests/unit/local-stdio-connector.test.ts (11 tests) 17ms
- ✓ tests/unit/appscan-service-factory.test.ts (4 tests) 8ms
+ ✓ tests/unit/config.test.ts (23 tests) 17ms
+ ✓ tests/unit/claude-desktop-detection.test.ts (12 tests) 10ms
+ ✓ tests/unit/tool-catalogue.test.ts (14 tests) 16ms
+ ✓ tests/unit/remote-http-connector.test.ts (12 tests) 76ms
+ ✓ tests/unit/local-stdio-connector.test.ts (11 tests) 18ms
+ ✓ tests/unit/mcpb-manifest.test.ts (6 tests) 12ms
+ ✓ tests/unit/marketplace-package.test.ts (5 tests) 8ms
+ ✓ tests/unit/claude-desktop-config.test.ts (8 tests) 11ms
+ ✓ tests/unit/scan-lifecycle.test.ts (42 tests) 35ms
  ✓ tests/unit/appscan-url.test.ts (3 tests) 9ms
- ✓ tests/unit/claude-code-registration.test.ts (5 tests) 11ms
- ✓ tests/unit/connector-factory.test.ts (4 tests) 12ms
- ✓ tests/unit/mcpb-runtime-assets.test.ts (9 tests) 14ms
- ✓ tests/unit/index.test.ts (1 test) 5ms
- ✓ tests/unit/app-config-store.test.ts (1 test) 5ms
- ✓ tests/unit/update-manager.test.ts (9 tests) 92ms
- ✓ tests/unit/mcpb-runtime-config.test.ts (9 tests) 10ms
- ✓ tests/unit/scan-lifecycle.test.ts (42 tests) 28ms
+ ✓ tests/unit/client-detection.test.ts (15 tests) 13ms
 stderr | tests/unit/appscan-service.test.ts > AppScanService > falls back from Local to Remote for a read when Local transport is unavailable
 [AppScan] local provider unavailable for read capability 'applications'; attempting remote fallback. Error: Connection closed: ECONNRESET
 
- ✓ tests/unit/appscan-service.test.ts (43 tests) 127ms
- ✓ tests/unit/connection-test.test.ts (7 tests) 10ms
+ ✓ tests/unit/update-manager.test.ts (9 tests) 107ms
+ ✓ tests/unit/claude-code-registration.test.ts (5 tests) 11ms
+ ❯ tests/unit/appscan-service-factory.test.ts (4 tests | 1 failed) 20ms
+   ✓ createAppScanService (3)
+     ✓ loads configuration and creates the connector 6ms
+     ✓ constructs the service with the created connector 2ms
+     ✓ supports local provider configuration 1ms
+   ❯ createAppScanService in Claude Desktop MCPB mode (1)
+     × uses host-injected sensitive configuration without reading shared HCL settings or credentials 8ms
+ ✓ tests/unit/connector-factory.test.ts (4 tests) 8ms
+ ✓ tests/unit/mcpb-runtime-assets.test.ts (9 tests) 14ms
+ ✓ tests/unit/app-config-store.test.ts (1 test) 6ms
+ ✓ tests/unit/index.test.ts (1 test) 3ms
+ ✓ tests/unit/mcpb-runtime-config.test.ts (9 tests) 16ms
+ ✓ tests/unit/appscan-service.test.ts (43 tests) 168ms
+ ✓ tests/unit/connection-test.test.ts (7 tests) 13ms
 
- Test Files  21 passed (21)
-      Tests  243 passed (243)
-   Start at  11:29:29
-   Duration  1.47s (transform 66%, import 25%, tests 6%, worker 3%)
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 
-  Transform  transforming modules took 5.54s · 66% of tracked time, re-done on every run
+ FAIL  tests/unit/appscan-service-factory.test.ts > createAppScanService in Claude Desktop MCPB mode > uses host-injected sensitive configuration without reading shared HCL settings or credentials
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/unit/appscan-service-factory.test.ts:132:39
+    130|     try {
+    131|       createAppScanService();
+    132|       expect(mockReadAppSettings).not.toHaveBeenCalled();
+       |                                       ^
+    133|       expect(mockReadAppScanCredentials).not.toHaveBeenCalled();
+    134|       expect(mockLoadConfig).toHaveBeenCalledWith(expect.objectContaining({ HCL_APPSCAN_MCPB_MODE: "true" }), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  1 failed | 242 passed (243)
+   Start at  11:41:41
+   Duration  1.46s (transform 59%, import 28%, tests 9%, worker 4%)
+
+  Transform  transforming modules took 3.94s · 59% of tracked time, re-done on every run
              persist transforms across runs with fsModuleCache: true
              learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
 
-
-[4/10] Type-check
-
-> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 typecheck
-> tsc --noEmit
-
-
-[5/10] Compile production JavaScript
-
-> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 build
-> tsc
-
-
-[6/10] Download and verify pinned private Node.js 22.23.5 runtime assets for all targets
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 83.04M 100 83.04M   0      0 24.80M      0   00:03   00:03         26.08M
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 48.82M 100 48.82M   0      0 26.09M      0   00:01   00:01         29.83M
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 47.68M 100 47.68M   0      0 28.07M      0   00:01   00:01         30.26M
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 29.62M 100 29.62M   0      0 31.09M      0                              0
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 28.82M 100 28.82M   0      0 25.37M      0   00:01   00:01         27.24M
-
-[7/10] Stage production payload for win32/x64
-
-> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 package:release
-> node scripts/package-release.mjs --platform win32 --arch x64 --runtime C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\.cache\standalone-node-runtimes\win32-x64 --out C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\.release-staging
-
-Installing AppScan facade production dependencies into release staging...
-
-added 95 packages in 5s
-Installing bundled Local MCP backend production dependencies into release staging...
-
-added 104 packages in 5s
-Production payload created: C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\.release-staging
-Included: compiled app, production dependencies, bundled Local backend, private Node 22 runtime.
-Excluded: TypeScript source, tests, source maps, development dependencies, repository metadata.
-
-[8/10] Create platform-specific standalone installer ZIP
-
-PLATFORM INSTALLER ZIP CREATED
-Target: win32/x64
-ZIP: C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\release-artifacts\hcl-appscan-ai-win32-x64.zip
-SHA-256: C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\release-artifacts\hcl-appscan-ai-win32-x64.zip.sha256
-The ZIP is a platform-specific installer payload. Extract it before running its install script.
-
-[9/10] Create cross-platform Claude Desktop MCPB extension and plugin bundle
-
-> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 package:mcpb
-> node scripts/package-mcpb.mjs
-
-Installing locked production dependencies for the isolated MCPB engine...
-
-added 95 packages in 3s
-Installing bundled Local AppScan MCP backend production dependencies...
-
-added 104 packages in 4s
-Staging pinned, checksum-verified private Node.js runtimes for Windows x64, macOS Intel/Apple Silicon and Linux x64/ARM64...
-Validating hcl-appscan-ai-native-installation-1.0.0-alpha.12.mcpb with the official Anthropic MCPB CLI (2.1.2)...
-Manifest schema validation passes!
-
-Icon validation warnings:
-
-  - Icon validation passed. Recommended size is 512×512 pixels for best display in Claude Desktop.
-Packing hcl-appscan-ai-native-installation-1.0.0-alpha.12.mcpb with the official Anthropic MCPB CLI...
-Validating manifest...
-Manifest schema validation passes!
-
-Icon validation warnings:
-
-  - Icon validation passed. Recommended size is 512×512 pixels for best display in Claude Desktop.
-
-📦  hcl-appscan-ai-coding-assistants@1.0.0-alpha.12
-Archive Contents
-   3.3kB ..\..\icon.png
-   2.5kB ..\..\manifest.json
-    119B ..\..\package.json
-   1.5kB ..\..\README.md
-  25.6MB ../../app/ [and 4895 more files]
- 359.6MB ../../runtimes/ [and 7 more files]
-   3.6kB ../../server/ [and 3 more files]
-   5.7kB ../../tools/ [and 3 more files]
-
-Archive Details
-name: hcl-appscan-ai-coding-assistants
-version: 1.0.0-alpha.12
-filename: hcl-appscan-ai-coding-assistants-1.0.0-alpha.12.mcpb
-package size: 171.5MB
-unpacked size: 385.2MB
-shasum: d61de67ee8847aeded659b8dde223550e10edf54
-total files: 4912
-ignored (.mcpbignore) files: 2590
-
-Output: C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-coding-assistants\hcl-appscan-ai-option-a-source-alpha12\release-artifacts\hcl-appscan-ai-native-installation-1.0.0-alpha.12.mcpb
-file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/package-mcpb.mjs:155
-  const archiveBytes = statSync(archivePath).size;
-                       ^
-
-ReferenceError: statSync is not defined
-    at packMcpb (file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/package-mcpb.mjs:155:24)
-    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/package-mcpb.mjs:165:33
-
-Node.js v22.21.1
 node:internal/errors:983
   const err = new Error(message);
               ^
 
-Error: Command failed: C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node.exe C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node_modules\npm\bin\npm-cli.js run package:mcpb
+Error: Command failed: C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node.exe C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node_modules\npm\bin\npm-cli.js test
     at genericNodeError (node:internal/errors:983:15)
     at wrappedFn (node:internal/errors:537:14)
     at checkExecSyncError (node:child_process:916:11)
     at execFileSync (node:child_process:952:15)
     at npm (file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:22:5)
-    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:102:1 {
+    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-coding-assistants/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:35:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
   status: 1,
   signal: null,
   output: [ null, null, null ],
-  pid: 13328,
+  pid: 1384,
   stdout: null,
   stderr: null
 }
