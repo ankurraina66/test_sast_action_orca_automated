@@ -1,1 +1,1 @@
-
+Using HCL AppScan AI Coding Assistants with the Local provider, list the exact names of all available read-only tools and briefly describe what each tool does. Do not execute any tool yet, and do not perform any write operation or start a scan.
