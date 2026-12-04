@@ -1,10 +1,18 @@
-Please invoke the HCL AppScan MCP capability "issues" using the active Local STDIO provider.
+The `issues` call succeeded on the Local provider with no fallback. It was read-only, and nothing was updated or changed.
 
-Use this application ID:
-"5a0bcbb2-c309-489b-badc-0112e619bce7"
+**Result for application 5a0bcbb2-c309-489b-badc-0112e619bce7 (`Demo_HCLF`)**
+- **Issue count:** 0. The tool returned "No issues found for this application".
+- **Issue identifiers and statuses:** none to list.
+- **Complete:** the tool did not say whether the result was complete. It returned a plain "no issues" message, with no total or completeness flag. I used no filter and `top` 100, so the limit wasn't a factor with zero results.
 
-Retrieve the issues for this application with no issue filter and a top limit of 100. Return the issue count, relevant issue identifiers and statuses, and whether the result is complete.
+An empty result could mean the application has no scans or findings yet, or that the current user can't see its issues. I can't tell which from this response. Policies weren't applied, since `applyPolicies` defaults to `None`.
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Execution metadata**
 
-This is read-only. Do not update issues, change the provider, or invoke any other tools.
+```
+Capability: issues
+Provider used: local
+Backend tool: get-issues
+Fallback: no
+Status: success
+```
