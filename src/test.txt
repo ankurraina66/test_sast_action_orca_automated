@@ -1,1 +1,13 @@
+Please invoke the HCL AppScan MCP capability "asset-groups" using the active Local STDIO provider.
 
+Retrieve the asset groups without applying any filters.
+
+Return:
+
+- Asset-group count
+- Asset-group names and identifiers, if any
+- Whether the result is complete, if the tool provides that information
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is read-only. Do not create or modify asset groups, change the provider, or invoke any other tools.
