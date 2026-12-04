@@ -1,14 +1,18 @@
-Please invoke the HCL AppScan MCP capability "fix-groups" using the active Local STDIO provider.
+The `fix-groups` call succeeded on the Local provider with no fallback. It was read-only, and I updated nothing. I did one extra tool lookup first, to load the callable wrapper for this capability.
 
-Use:
+**Result for scope `Application`, scope ID 5a0bcbb2-c309-489b-badc-0112e619bce7 (`Demo_HCLF`)**
+- **Fix-group count:** 0. The tool returned "No fix groups found for this scope".
+- **Fix-group identifiers and details:** none to list.
+- **Complete:** the tool did not provide completeness information. I sent no `top`, `count` or filter parameters, and policies weren't applied (`applyPolicies` defaults to `None`).
 
-- Scope: Application
-- Scope ID: "5a0bcbb2-c309-489b-badc-0112e619bce7"
+This matches the earlier `issues` call for the same application, which also returned nothing. It's consistent with an app that has no findings, but I can't confirm that from these responses alone.
 
-Retrieve the fix groups for this application.
+**Execution metadata**
 
-Return the fix-group count and relevant fix-group identifiers and details. State whether the result is complete, if the tool provides that information.
-
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
-
-This is read-only. Do not update fix groups, change the provider, or invoke any other tools.
+```
+Capability: fix-groups
+Provider used: local
+Backend tool: get-fix-groups
+Fallback: no
+Status: success
+```
