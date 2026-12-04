@@ -1,1 +1,14 @@
+Please invoke the HCL AppScan MCP capability "fix-groups" using the active Local STDIO provider.
 
+Use:
+
+- Scope: Application
+- Scope ID: "5a0bcbb2-c309-489b-badc-0112e619bce7"
+
+Retrieve the fix groups for this application.
+
+Return the fix-group count and relevant fix-group identifiers and details. State whether the result is complete, if the tool provides that information.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is read-only. Do not update fix groups, change the provider, or invoke any other tools.
