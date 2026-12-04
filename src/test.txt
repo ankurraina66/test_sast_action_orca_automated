@@ -1,13 +1,19 @@
-Please invoke the HCL AppScan MCP capability "asset-groups" using the active Local STDIO provider.
+The `asset-groups` call succeeded on the Local provider with no fallback. It was read-only, and I created and modified nothing.
 
-Retrieve the asset groups without applying any filters.
+**Result**
+- **Asset-group count:** 1
+- **Complete:** the tool did not provide completeness information. It said "Found 1 asset group(s)" and the call takes no filter or paging parameters.
 
-Return:
+| Name | ID | Description |
+|---|---|---|
+| DEFAULT_ASSET_GROUP | 32e36587-ff35-4170-b9e5-184ca3ef1f48 | No description |
 
-- Asset-group count
-- Asset-group names and identifiers, if any
-- Whether the result is complete, if the tool provides that information
+**Execution metadata**
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
-
-This is read-only. Do not create or modify asset groups, change the provider, or invoke any other tools.
+```
+Capability: asset-groups
+Provider used: local
+Backend tool: get-asset-groups
+Fallback: no
+Status: success
+```
