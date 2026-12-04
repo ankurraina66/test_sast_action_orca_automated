@@ -1,7 +1,1 @@
-1. Install .mcpb file for both claude desktop and claude code.
-2. Basic testing using .mcpb for all the available tools (local+remote) including claude based remediation. Also how to import code in claude desktop and claude code and perform remediation.
-3. Checking claude market place publishing guidelines and then steps to publish the plugin on claude market place and then how to install on claude desktop and claude code.
-4. Basic testing using the marketplace plugin for all the available tools (local+remote) including claude based remediation. Also how to import code in claude desktop and claude code and perform remediation.
-5. Test cases can be same for point 2 and 4.
 
-Let's go one step at a time and not jump to the next step.
