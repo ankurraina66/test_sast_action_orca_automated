@@ -1,15 +1,1 @@
-The `reports` list was not executed. The tool refused with "Capability 'reports' is not read-only. Explicit approval is required." No report was listed, created or downloaded, and nothing was changed.
 
-`reports` is classed as "mixed" risk because the same tool also creates and downloads reports. The generic read route, `execute-appscan-read`, therefore rejects it even for the `list` operation. I stopped there and did not try a workaround.
-
-I used `execute-appscan-read` because it was the only route I found that can call the `reports` capability. There's no dedicated read-only wrapper for it, as there is for `scans` or `issues`. I loaded it, and one call was refused.
-
-**Report count, identifiers, names, types and completeness:** none, since no data was returned.
-
-**Execution metadata:** the error returned no metadata block, so nothing reports the provider, backend tool, fallback or status. The call was rejected before routing, so I can't confirm that the Local provider or `get-reports` was reached.
-
-**Options**
-1. **Approve a write-capable route:** the error suggests the approved route is `prepare-appscan-write`, but that tool only supports `create-application`, `update-issues` and `update-fix-groups`. It doesn't list `reports`, so it probably isn't a path for this.
-2. **Use the web portal:** report listing is available in the AppScan on Cloud portal.
-
-I haven't pursued either option because you limited this to a read-only call. Tell me if you want me to try one.
