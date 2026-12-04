@@ -1,1 +1,10 @@
+Please invoke the HCL AppScan MCP capability "issues" using the active Local STDIO provider.
 
+Use this application ID:
+"5a0bcbb2-c309-489b-badc-0112e619bce7"
+
+Retrieve the issues for this application with no issue filter and a top limit of 100. Return the issue count, relevant issue identifiers and statuses, and whether the result is complete.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is read-only. Do not update issues, change the provider, or invoke any other tools.
