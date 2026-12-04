@@ -1,1 +1,5 @@
+Please invoke the HCL AppScan MCP tool get-server-info
+using the active Local STDIO provider.
 
+Return the complete tool response. Do not invoke any
+other tools, change the provider, or modify AppScan data.
