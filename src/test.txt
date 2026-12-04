@@ -1,26 +1,182 @@
-The application was not created. AppScan on Cloud returned HTTP 403 Forbidden for `POST /api/v4/Apps`, with the message that the credentials are valid but the account may lack permission for this resource. I made no further attempts and did nothing else.
+npm run release failed:
 
-**What I ran**
-1. I prepared the write with `create-application` for `MCP_Tool_Test_Dec2026` and the description you gave. The preview matched what you approved: no asset group, and it creates a persistent application record.
-2. I executed it using the approval token from that preparation, because you had already explicitly approved those exact details.
+PS C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix\hcl-appscan-ai-option-a-source-alpha12> npm run release
 
-This needed two tools you didn't name, `prepare-appscan-write` and `execute-approved-appscan-write`, which are the required route for this capability. I loaded them with one extra tool lookup.
+> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 release
+> node scripts/release.mjs
 
-**Returned application name and ID:** none, since nothing was created.
 
-**Likely cause:** the signed-in user, ankur.raina@hcl.com, is not an admin according to the earlier `tenant-info` call. Their role may not allow creating applications. This is a likely explanation, not a confirmed one.
+[1/10] Clean install of locked development dependencies
 
-**Execution metadata**
+added 137 packages, and audited 138 packages in 4s
 
-The write response returned no metadata block, so the following comes from the preparation step.
-```
-Capability: create-application
-Provider used: local
-Backend tool: create-app
-Fallback: no (write operations never fail over)
-Status: error (HTTP 403 Forbidden)
-```
+46 packages are looking for funding
+  run `npm fund` for details
 
-To go further, someone would need to grant this user permission to create applications in AppScan on Cloud, or run this with an account that already has it. The approval token was single-use and has expired, so a retry would need a fresh preparation and your approval. 
+found 0 vulnerabilities
 
-The above error could be coming because of the default asset group not provided. If you remember we had faced a similar issue and had decided to pass the default group id implicitly, why is not working then because i think we had done that change? Because I am able to create application via ASoC console.
+[2/10] Audit dependencies (fail on any reported vulnerability)
+found 0 vulnerabilities
+
+[3/10] Run unit tests
+
+> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 test
+> vitest run
+
+
+ RUN  v5.0.3 C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix/hcl-appscan-ai-option-a-source-alpha12
+
+ ✓ tests/unit/claude-desktop-detection.test.ts (12 tests) 12ms
+ ✓ tests/unit/config.test.ts (23 tests) 15ms
+ ✓ tests/unit/tool-catalogue.test.ts (14 tests) 15ms
+ ✓ tests/unit/remote-http-connector.test.ts (12 tests) 54ms
+ ✓ tests/unit/mcpb-manifest.test.ts (6 tests) 14ms
+ ❯ tests/unit/appscan-service-factory.test.ts (4 tests | 1 failed) 13ms
+   ✓ createAppScanService (3)
+     ✓ loads configuration and creates the connector 5ms
+     ✓ constructs the service with the created connector 1ms
+     ✓ supports local provider configuration 1ms
+   ❯ createAppScanService in Claude Desktop MCPB mode (1)
+     × uses host-injected sensitive configuration without reading shared HCL settings or credentials 5ms
+ ✓ tests/unit/marketplace-package.test.ts (5 tests) 8ms
+ ✓ tests/unit/mcpb-runtime-assets.test.ts (9 tests) 9ms
+ ✓ tests/unit/appscan-url.test.ts (3 tests) 8ms
+ ✓ tests/unit/claude-desktop-config.test.ts (8 tests) 12ms
+ ✓ tests/unit/client-detection.test.ts (15 tests) 12ms
+ ✓ tests/unit/local-stdio-connector.test.ts (11 tests) 18ms
+ ✓ tests/unit/index.test.ts (1 test) 5ms
+ ✓ tests/unit/connector-factory.test.ts (4 tests) 10ms
+ ✓ tests/unit/claude-code-registration.test.ts (5 tests) 11ms
+ ✓ tests/unit/app-config-store.test.ts (1 test) 6ms
+ ✓ tests/unit/mcpb-runtime-config.test.ts (9 tests) 16ms
+stderr | tests/unit/appscan-service.test.ts > AppScanService > falls back from Local to Remote for a read when Local transport is unavailable
+[AppScan] local provider unavailable for read capability 'applications'; attempting remote fallback. Error: Connection closed: ECONNRESET
+
+ ✓ tests/unit/scan-lifecycle.test.ts (42 tests) 43ms
+ ✓ tests/unit/update-manager.test.ts (9 tests) 97ms
+ ❯ tests/unit/appscan-service.test.ts (45 tests | 1 failed) 157ms
+   ✓ AppScanService (39)
+     ✓ connects through the configured connector 12ms
+     ✓ lists tools through the configured connector 3ms
+     ✓ falls back from Local to Remote for a read when Local transport is unavailable 25ms
+     ✓ falls back to Remote when a previously available Local provider becomes unavailable 11ms
+     ✓ does not fall back when Local returns an AppScan business error 7ms
+     ✓ does not automatically retry a write capability through another provider 2ms
+     ✓ automatically recovers Local preference after a successful health probe 8ms
+     ✓ reports the actual provider and backend tool in read execution metadata 9ms
+     ✓ starts when the configured provider is unavailable but the other provider is healthy 2ms
+     ✓ marks a provider unhealthy only after the configured consecutive failure threshold 2ms
+     ✓ replaces a failed configured connector before restoring it after recovery probes 3ms
+     ✓ fails startup only when both providers are unavailable 1ms
+     ✓ keeps an unhealthy provider out of routing until cooldown and recovery probes complete 3ms
+     ✓ calls an inactive provider without switching the active provider 1ms
+     ✓ routes Local-only operations to Local regardless of configured provider 1ms
+     ✓ reuses the active provider connector without creating a temporary connector 1ms
+     ✓ delegates tool calls and arguments to the connector 1ms
+     ✓ recognizes the remote get_apps tool name 0ms
+     ✓ discovers applications using the available tool name 0ms
+     ✓ reports when no recognized application discovery tool exists 0ms
+     ✓ disconnects through the configured connector 0ms
+     ✓ switches providers after the replacement is validated 1ms
+     ✓ preserves the current provider if the replacement fails to connect 1ms
+     ✓ preserves the current provider if the replacement exposes no tools 1ms
+     ✓ does not switch when the requested provider is already active 1ms
+     ✓ maps tool names case-insensitively 1ms
+     ✓ rejects calls when the expected provider is not active 0ms
+     ✓ does not execute an operation when its tool is unavailable 1ms
+     ✓ serializes concurrent provider switches 1ms
+     ✓ allows a subsequent provider switch after a failed switch 1ms
+     ✓ waits for an in-flight tool call before disconnecting 1ms
+     ✓ releases the service lock when disconnect fails 1ms
+     ✓ checks capability and executes using the same locked provider operation 1ms
+     ✓ does not execute when the expected provider is not active 1ms
+     ✓ does not execute when the requested tool is unavailable 1ms
+     ✓ lists tools from an inactive provider without changing the active provider 1ms
+     ✓ keeps capability discovery available when one provider is unavailable 1ms
+     ✓ compares both provider tool lists without changing the active provider 1ms
+     ✓ waits for an in-flight tool call before switching providers 1ms
+   ❯ AppScanService approved write preparation (6)
+     ✓ injects DEFAULT_ASSET_GROUP into create-application preparation and approval args 12ms
+     ✓ preserves an explicitly supplied assetGroupId without replacing it with the default 6ms
+     ✓ captures the Local backend preview token without executing the write 6ms
+     ✓ preserves exact issueId and OData filter through Local write preparation 8ms
+     ✓ executes the exact prepared issue target and filter after approval 8ms
+     × rejects a Local approval response without a backend token 9ms
+ ✓ tests/unit/connection-test.test.ts (7 tests) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/appscan-service-factory.test.ts > createAppScanService in Claude Desktop MCPB mode > uses host-injected sensitive configuration without reading shared HCL settings or credentials
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/unit/appscan-service-factory.test.ts:132:39
+    130|     try {
+    131|       createAppScanService();
+    132|       expect(mockReadAppSettings).not.toHaveBeenCalled();
+       |                                       ^
+    133|       expect(mockReadAppScanCredentials).not.toHaveBeenCalled();
+    134|       expect(mockLoadConfig).toHaveBeenCalledWith(expect.objectContaining({ HCL_APPSCAN_MCPB_MODE: "true" }), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/appscan-service.test.ts > AppScanService approved write preparation > rejects a Local approval response without a backend token
+AssertionError: expected [Function] to throw error matching /expected approval preview and confir…/i but got 'Could not resolve the default AppScan…'
+
+- Expected:
+/expected approval preview and confirmToken/i
+
++ Received:
+"Could not resolve the default AppScan asset group: Approval required for sensitive tool: create-app"
+
+ ❯ tests/unit/appscan-service.test.ts:1103:12
+    1101|         await expect(service.prepareApprovedCapability("create-application", {
+    1102|             name: "Approval-Preview-Test",
+    1103|         })).rejects.toThrow(/expected approval preview and confirmToken/i);
+       |            ^
+    1104|         expect(local.callTool).toHaveBeenCalledTimes(1);
+    1105|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 19 passed (21)
+      Tests  2 failed | 243 passed (245)
+   Start at  22:41:12
+   Duration  1.58s (transform 68%, import 23%, tests 6%, worker 3%)
+
+  Transform  transforming modules took 5.85s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node.exe C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node_modules\npm\bin\npm-cli.js test
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at npm (file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:22:5)
+    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:35:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 12480,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.21.1
