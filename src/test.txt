@@ -1,1 +1,7 @@
+Please invoke "list-appscan-capabilities".
 
+Return the currently available AppScan capabilities and their descriptions, especially whether a "reports" capability is exposed.
+
+Return execution metadata if available.
+
+This is a read-only capability-discovery operation. Do not invoke "execute-appscan-read", call any AppScan backend tool, create or download reports, or change provider settings.
