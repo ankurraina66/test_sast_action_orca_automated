@@ -1,1 +1,36 @@
-Using HCL AppScan AI Coding Assistants with the Local provider, list the exact names of all available read-only tools and briefly describe what each tool does. Do not execute any tool yet, and do not perform any write operation or start a scan.
+I haven't run any tools. The names and descriptions below come from the tool catalog already loaded in this session, and many descriptions are truncated, so some summaries are inferred from the tool names. To get the authoritative list, I can call `list-provider-tools` (read-only) on the Local provider.
+
+**Unified read capabilities.** These route Local-first with read-only fallback to Remote.
+- `appscan-applications`: lists applications.
+- `appscan-applications-by-library`: finds applications that use a given library.
+- `appscan-asset-groups`: lists asset groups.
+- `appscan-edm-metadata`: retrieves EDM metadata.
+- `appscan-fix-groups`: lists fix groups (grouped remediation items).
+- `appscan-issue-details`: fetches full details for one issue by `issueId`, for investigation and remediation planning.
+- `appscan-issues`: lists security issues.
+- `appscan-licenses`: lists license information.
+- `appscan-organization-libraries`: lists libraries tracked at the organization level.
+- `appscan-os-libraries`: lists open-source libraries.
+- `appscan-policies`: lists policies.
+- `appscan-scan-issues`: lists issues found in a specific scan.
+- `appscan-scans`: lists scans.
+- `appscan-server-info`: returns AppScan server information.
+- `appscan-tenant-info`: returns tenant information.
+
+**Local-backend retrieval tools**
+- `get-apps`: retrieves AppScan applications.
+- `get-asset-groups`: retrieves available asset groups through the Local STDIO backend.
+- `get-issue-details`: retrieves detailed information about a finding.
+- `get-scan-issues`: retrieves security findings for a specific scan.
+- `get-scans`: retrieves AppScan scans.
+
+**Diagnostics and status**
+- `execute-appscan-read`: runs a read-only AppScan capability using the unified Local/Remote routing.
+- `get-provider-status`: shows the configured provider, routing preference and last observed health, without switching providers.
+- `test-appscan-connection`: verifies the URL and credentials using a read-only application lookup.
+- `list-appscan-capabilities`: lists the unified capabilities available across Local and Remote.
+- `list-provider-tools`: lists the tools in the Local STDIO or Remote HTTP backend.
+- `compare-provider-tools`: compares the tools available in the Local and Remote backends.
+- `get-scan-execution-status`: retrieves the status and result of a previously approved scan. It never starts a scan and needs a `confirmationToken`.
+
+**Excluded (write or scan-related):** `create-app`, `prepare-appscan-write`, `execute-approved-appscan-write`, `prepare-scan` and `execute-prepared-scan`. I left them out because they create resources or start scans.
