@@ -1,1 +1,5 @@
+Please invoke the HCL AppScan MCP capability "tenant-info" using the active Local STDIO provider.
 
+Return the complete tool response and execution metadata, including the provider used, backend tool name, fallback status, and execution status.
+
+Do not change the provider, invoke any other tools, or modify AppScan data.
