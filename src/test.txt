@@ -1,12 +1,12 @@
-Please invoke the HCL AppScan MCP capability "reports" using the active Local STDIO provider.
+I haven't run the `reports` operation, because this session doesn't expose a callable `reports` capability. After searching, the only AppScan tools I can call are the unified read wrappers such as `applications`, `scans`, `issues`, `fix-groups` and `licenses`. None of them maps to reports.
 
-Use the read-only operation "list".
+The Local backend does have a `get-reports` tool, as the earlier inventory showed. I can't call it directly from here, and I won't try other routes you didn't ask for, such as `execute-appscan-read`.
 
-Retrieve the available reports for the application:
-"5a0bcbb2-c309-489b-badc-0112e619bce7"
+- **Listing by application may not work:** In `get-reports`, the `list` operation takes only `prompt`, `operation` and `top`. Its `scope` and `id` parameters are described for creating reports, so a list probably can't be limited to application 5a0bcbb2-c309-489b-badc-0112e619bce7. It would likely return reports across the tenant.
+- **It's a mixed tool:** `get-reports` also creates reports and downloads files, so it isn't strictly read-only. Only the `list` operation would be.
 
-Return the report count and available report identifiers, names, and types, if provided. State whether the result is complete, if the tool provides that information.
+**Execution metadata:** none, since no AppScan capability was executed.
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
-
-This is a read-only list operation. Do not create or download reports, change the provider, or invoke any other tools.
+Next steps, whichever you prefer:
+1. I run `list-appscan-capabilities` (read-only) to check whether a `reports` capability exists under the unified routing.
+2. I try `execute-appscan-read` with the `reports` capability and `operation: list`, if you confirm that's allowed.
