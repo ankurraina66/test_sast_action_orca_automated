@@ -1,1 +1,1 @@
-
+Using HCL AppScan AI Coding Assistants, report the currently active provider and confirm whether the AppScan MCP connection is healthy. Do not perform any write operation or start a scan.
