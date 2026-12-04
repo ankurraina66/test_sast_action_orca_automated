@@ -1,1 +1,15 @@
+Please invoke the unified HCL AppScan capability "reports" using the active Local provider.
 
+Use:
+
+- Operation: "list"
+- Prompt: "List available AppScan reports"
+- Top: 100
+
+Do not provide an application scope or application ID, because the list operation does not support application-scoped filtering.
+
+Return the report count, report identifiers, names and types if provided, and whether the result is complete.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is strictly the read-only list operation. Do not create reports, download reports, change the provider, or invoke any other tools.
