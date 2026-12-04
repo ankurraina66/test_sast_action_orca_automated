@@ -1,7 +1,151 @@
-Please invoke the HCL AppScan MCP capability "scans" using the active Local STDIO provider.
+I ran the `scans` capability through the Local provider with no filter. It only read data, and I created, started and modified nothing. I did one extra tool lookup first, to load the callable wrapper for this capability.
 
-Retrieve the scans list without a filter. Return the actual scan names and IDs, associated application IDs, matching total, and whether the result is complete.
+**Summary**
+- **Matching total:** 124
+- **Complete result:** yes
+- **Filter:** none
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Scans** (in the order returned)
 
-Do not create, start, or modify any scan. Do not change the provider or invoke any other tools.
+| # | Scan name | Scan ID | Application ID |
+|---|---|---|---|
+| 1 | `Static_ClassLibraryCore_2026-11-09_10-23-12` | 3ff2afb7-3165-4d2b-8700-0044ca4061b4 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 2 | `Upgrade_NE_Non_iFrame_https://demo.testfire.net` | eefadd19-ca27-40c9-99bd-0069af936c31 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 3 | `Static_StdApp_2026-11-25_9-30-12` | ae698ada-1db1-4c8d-9809-0787bffd8f86 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 4 | `Older_DE_2026-11-18 http://10.115.88.94:3000` | e544a4cd-c44b-48fc-907c-07b2bc1da23a | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 5 | `SAST 2026-09-15 build-plugin.zip` | e3ddcad9-430c-481f-88dd-0bb2f2fb4793 | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 6 | `MyApp-SAST_2026-11-19_16-44-10` | 0d7f186e-1ef0-4a8a-8399-132f288c321b | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 7 | `Static_Library_2026-11-25_9-38-02` | 17d8d2fa-5fd9-4585-9691-1546c5af77d9 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 8 | `Static_StdApp_2026-11-25_9-37-00` | e8bdad64-f602-4526-985b-155af36cab16 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 9 | `Static_StdApp_2026-11-25_13-24-47` | baec112c-315a-4e82-90fc-1a4c7da58c82 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 10 | `Static_StdApp_2026-11-10_11-19-13` | bf58b8d2-599d-4b5e-90d1-1c8797b7408a | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 11 | `Linux_DE_http://10.115.88.94:3000/` | e0c0e7d8-6256-41a0-9199-200efe9cd837 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 12 | `DE_user2_http://10.115.88.94:3000/` | 175c2ff6-16aa-462c-8531-20bf280b35fa | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 13 | `Static_All_In_One_2026-11-19_8-0-28` | 0e5a2f1a-623b-411d-963d-21fdd894a0df | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 14 | `Static_StdApp_2026-11-25_9-42-48ticket` | fa445d97-5600-49c2-9950-265ed0779b7e | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 15 | `Static_All_In_One_2026-11-23_11-17-50` | 5a6a9187-5f57-4c49-9df9-285c6f0b1c97 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 16 | `RT_DE_iFrame_01_http://10.115.88.94:3000/` | bb937031-6601-48c2-9821-2cb91cd028d0 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 17 | `SCA 2026-09-22 demo.irx` | d3e52922-c88e-46d7-9f00-2fb9f576d6b4 | e0d855ec-4ec3-4dd3-9ac1-0ea69740cc8b |
+| 18 | `FI_DE_http://comp-5015-1:3000/` | 3fdd343f-5201-4876-9b28-35384902e648 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 19 | `Static_Library_2026-11-25_9-37-31` | 4cb11940-b0b5-4933-980e-35710f64c26a | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 20 | `Static_HRCopilot_2026-11-12_20-55-04` | 3ba27a2b-3c2b-47e5-85fc-3615a8430c84 | 2e38956e-1dce-4742-8278-3ee80509a732 |
+| 21 | `Static_ClassLibrary3_2026-11-09_9-47-45` | 54b15277-0347-44eb-a269-36224fe51cad | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 22 | `AAR230E-De-U1` | 324dd521-6f02-46a8-8f3a-3a11786c0d2e | 20c6ebe3-aded-462c-8bd2-a320c5d09c3f |
+| 23 | `SCA 2026-09-15 demo.irx` | 2c173148-6666-4ef3-9f32-3aadb19fd1d8 | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 24 | `IAST 2025-03-5_13:54:52` | ec886f3b-070c-4c55-8650-3c607eedc9bf | ab0e20b0-0638-4fd4-aa67-b5df30ef1538 |
+| 25 | `Splunk SAST` | 3a8cba8e-7b9c-40cd-9fd2-3d59c1dccd11 | ab0e20b0-0638-4fd4-aa67-b5df30ef1538 |
+| 26 | `vishalhcl-5960/AltoroJ a0e76d742360df2cbd12bdc5a60f6848d9e5c356` | a2e595ee-d37c-43fc-8768-3d6ecac109b5 | 7b3f217f-988c-41d5-9e91-877353174267 |
+| 27 | `Static_WebApplication1_2026-11-09_9-20-35` | 301858c3-253a-4dee-9beb-40ad7c2494f1 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 28 | `Static_All_In_One_2026-11-06_12-10-18` | f387097b-e6fd-45e8-a488-44bde5c5a3d3 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 29 | `Static_WebApp_2026-11-25_14-8-37` | 459e2d94-48e1-499d-8943-4520502a46aa | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 30 | `SCA 2026-09-30 AltoroJ AltoroJ-3.2` | 788a36f4-43e5-48e4-a726-45e2b6af108c | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 31 | `ApiForTesting_20261203_095448` | 26e61353-05f3-4146-bc47-477d61be98e8 | 2e38956e-1dce-4742-8278-3ee80509a732 |
+| 32 | `SASTRescancheck1` | a283c1c5-7444-464e-abda-495125b41639 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 33 | `RT_DE_iFrame_02_http://10.115.88.94:3000/` | 54a371d0-6c67-4ac7-871e-49579c043b5a | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 34 | `MyApp-SAST_2026-11-19_16-44-10` | 5e7c3579-cd39-4edb-b89a-4aadc61d3043 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 35 | `Static_StdApp_2026-11-25_9-42-48ticket` | b4b99ecf-f272-4e50-b0c6-4e00ba1efd4f | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 36 | `DAST_ASoC_US_PostmanCollection_All_2026-10-09-13-18-30` | 8bb64eb4-bba3-4862-b917-4e4abcea7f92 | b826d4b1-57b8-412e-8619-f06c4c6d3f16 |
+| 37 | `Static_StdApp_2026-11-05_12-29-36` | 93173d26-6750-4f57-b65e-4f0473561fce | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 38 | `SCA_repoloc_2026-11-17-17-26-13` | 35c8d2e5-efa1-42f9-a51a-5241de6dba2c | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 39 | `NE_5015_2026-11-13` | a9852d6b-77c1-4b2f-be8b-52ee67ce09a5 | 20c6ebe3-aded-462c-8bd2-a320c5d09c3f |
+| 40 | `Static_SCAStdApp_2026-11-25_13-34-04` | 4d5a8fca-c616-41d6-810c-55498a9d22ca | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 41 | `NewSAST2026-12-01_14-44-05testcheck` | ec261135-e673-489a-87ee-560acc2a80b9 | bd16c211-3f8a-475c-8944-cf2f75f598fd |
+| 42 | `Static_All_In_One_2026-11-09_10-58-28` | 2d0ee10e-f863-4412-a8e8-590b865e4cb1 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 43 | `DAST 2026-03-3 demo_testfire_net realign` | ee18acec-3971-4161-9038-5e12380a4a0a | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 44 | `AE_ASoC_US_iFrame3_http://10.115.88.94:3000/` | da3659db-5c11-45e1-a2f4-60322b437c9e | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 45 | `Static_WebSite_2026-11-23_9-51-41` | e21ed44b-e8f0-46eb-afb0-61395bc6dd41 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 46 | `SCA_ClassLibrary3_2026-11-19_7-58-52` | 3125ae7e-e919-4f52-a5aa-6a09b55186a2 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 47 | `DAST 2026-12-2 https://demo.testfire.net` | b29c3b41-6961-4f86-8681-6b8c05247575 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 48 | `Static_SCAStdApp_2026-11-25_13-34-04` | b83e97b6-7f42-40a6-bdfc-6d06a6ee0028 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 49 | `BNY_DE1_https://demo.testfire.net` | 33b37c74-5d86-438d-9a21-6dd920715a4e | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 50 | `SASTtestcheck` | 32810052-8f0d-498b-8bb4-6e7795679764 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 51 | `Chrome_http://10.115.88.94:3000/` | 8e26d1e2-0e19-4824-9dd3-70bb753d9f96 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 52 | `BNY_AE_iFrame_http://10.115.88.94:3000/` | e33fa478-1d6e-4ac3-b9fd-779c50d0be95 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 53 | `NEW_FI_DE_http://10.115.153.110:3000/` | 49d4080e-0927-49ed-a54c-77cda72e791b | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 54 | `SCA_All_In_One_2026-11-19_7-55-26` | 79239c0d-f224-444e-ba51-795cd27c9413 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 55 | `SCA 2026-09-30 AltoroJ-AltoroJ-3.2.irx` | 25a29110-875b-457a-a1f4-7b7e1d30b920 | e0d855ec-4ec3-4dd3-9ac1-0ea69740cc8b |
+| 56 | `Static_Library_2026-11-25_9-37-21` | d6f6d780-e2a4-48cc-bf10-7d53310c72fd | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 57 | `Static_StdApp_2026-11-25_10-4-44` | 7b79ce1f-0e8c-4caf-a3c3-7f765a80b9a5 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 58 | `Static_StdApp_2026-11-25_10-4-44` | 96b64457-4c39-4015-bbe9-813b8a959145 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 59 | `Static_SCA_WebApp_2026-11-25_14-17-10 checked old configuration` | 26259ea2-2482-4150-87c8-82ee6d9f4041 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 60 | `DAST 2026-11-23 https://demo.testfire.net` | 8d6ec881-2e7f-4099-9ce7-86daf2612bc5 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 61 | `BNY_DE1_http://10.115.88.94:3000/` | 86830039-4558-4ad2-ba7e-88f8afb53d03 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 62 | `SAST 2026-10-6 AltoroJ Altoro-3.4` | 6719fa58-e2b9-46d4-9fd9-8cff798be188 | 8aa628ec-a475-4dae-93e3-99e1e92f85fd |
+| 63 | `SCA_ClassLibraryCore_2026-11-19_7-57-20` | 3ae3f3e3-6750-488a-b66f-8d4a1b651b31 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 64 | `AAR230NeU1iFrame` | 18bf9274-0f88-4180-b40d-9030f84f5086 | 20c6ebe3-aded-462c-8bd2-a320c5d09c3f |
+| 65 | `AE_ASoC_http://comp-5015-1:3000/` | 14833d22-b6da-4161-8122-90cb7843c740 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 66 | `SASTtestcheck` | 2f9e8dfe-8316-44ba-a085-90cea8956783 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 67 | `AE_ASoC_AE_iFrame02_http://10.115.88.94:3000/` | d39bd793-cc5b-4644-8af1-92078d7acd3b | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 68 | `SCA_testProdMarketplace_2026-09-30-18-27-30` | 5e0d9357-0e0f-47cb-9f66-9263e571852d | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 69 | `IAST 2026-11-17_08:29:49` | bba9b4fb-c0c1-45eb-8aa3-92a72dc499fc | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 70 | `SAST 2026-11-16 demo !@#$%^&*()_>?<:"}{` | 73e48b6c-009f-4486-810f-93b5e0245954 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 71 | `Linux_AE_http://10.115.88.94:3000/` | 7f81ffa7-346c-457d-bf07-94a7306c4d9c | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 72 | `SAST 2026-09-15 HCL AppScan on Cloud Maven Plugin.irx` | 35eb1dcb-aea5-4b93-960a-961e125b76a2 | 5122bf79-751c-4836-8dcd-8ec90a611e77 |
+| 73 | `Static_WebSite_2026-11-23_9-51-41` | 40e32ad3-1ceb-43a6-a612-97182c88234b | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 74 | `Static_StdApp_2026-11-25_10-3-31` | d72d80c8-9358-4352-a035-9aebf3b18123 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 75 | `SASTIncrementalscanClienttypecheckeu` | bca48b0a-f430-4380-b0b1-a129b731d62b | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 76 | `Static_WebSite_2026-11-23_9-44-01` | f7b5047a-0e76-4807-a98a-a4133c7b4f24 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 77 | `Static_All_In_One_2026-11-23_12-43-25` | ca1a1a57-2e11-4acc-9b1c-a49e593c09af | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 78 | `SAST 2026-11-23 sys_remote_update_set_8f2f985b47fa4710dad3767a436d431b.zip` | 50550fab-8224-48d0-a14d-a4c342e2ada9 | e0d855ec-4ec3-4dd3-9ac1-0ea69740cc8b |
+| 79 | `SASTIncrementalscanClienttypecheckeu` | f0018538-069b-4be0-9641-a50a85b812d3 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 80 | `Static_ClassLibrary3_2026-11-09_9-28-34` | b3c3cf4d-d2e7-45ea-b19d-a8a6f7762373 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 81 | `SAST 2026-11-2 VSTS_VBBased-master.zip` | 84ac00f2-f514-4f7a-be4d-aa43c106bcb5 | b826d4b1-57b8-412e-8619-f06c4c6d3f16 |
+| 82 | `Static_StdApp_2026-11-05_12-27-51` | ad543081-142e-41ca-a9d0-aa9005cf16f5 | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 83 | `SAST 2026-10-5 AltrooJ main` | fb5965e5-a3bb-4478-808a-aab889656f94 | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 84 | `User2_http://10.115.88.94:3000/` | 961a8357-841b-406e-97d6-ab18306202da | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 85 | `SAST_testProd_2026-07-16-23-34-43` | 827c1e55-3ab8-4b60-b068-ac8338c4a367 | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 86 | `vishalhcl-5960/AltoroJ c1d8513dfba977f9a2144fa89ef6bd17d2588749` | 241d5599-43ba-4598-80d6-aea4107bc8a0 | 7b3f217f-988c-41d5-9e91-877353174267 |
+| 87 | `New_iFrame_http://10.115.153.110:3000/` | 5d792860-ea4a-4fea-bfbd-b147c52c886d | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 88 | `SCA 2026-09-24 AltoroJ-AltoroJ-3.2.irx` | 415b7c6c-68ed-4c24-83e6-b1de2a7c6f82 | ab0e20b0-0638-4fd4-aa67-b5df30ef1538 |
+| 89 | `Static_ClassLibrary3_2026-11-09_9-54-50` | 625acfa6-4748-4485-a24a-b1f5b45703d7 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 90 | `ApiForTesting-20261203-1623` | e8f2301a-1aaf-4699-bdf3-b8d5bccfb1de | 2e38956e-1dce-4742-8278-3ee80509a732 |
+| 91 | `SmokeTest_SAST_SpringBoot_RESTful` | 7a42ff6f-266c-407e-a884-b9d7a20f8466 | 4b5439c6-c18e-4c4c-b4f1-341e68a6db86 |
+| 92 | `New Scan 01 _0412_https://demo.testfire.net` | 006c8f46-af31-474f-8114-ba7acbd31e13 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 93 | `Static_All_In_One_2026-11-04_14-35-15` | 96230acc-5ea2-4ff5-a29f-c09defd74f2a | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 94 | `BNY_AE_https://demo.testfire.net` | a279a99c-26b0-4292-b4e5-c2127d3241f0 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 95 | `Static_ClassLibrary3_2026-11-09_9-17-42` | 163724d7-db95-4e16-8775-c286f3e91e6f | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 96 | `Static_StdApp_2026-11-25_13-29-14` | 37bf17bc-2296-42c4-9f25-c7e2e50c9970 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 97 | `ApiForTesting_20261203_114025` | b082c7c9-d365-418e-8bfa-c8013386007a | 2e38956e-1dce-4742-8278-3ee80509a732 |
+| 98 | `vishalhcl-5960/AltoroJ e7a58c0a948ec49eba2399089a391ec61a23e637` | 14c70cf3-0de0-4fd1-8891-ca3580454622 | 7b3f217f-988c-41d5-9e91-877353174267 |
+| 99 | `SAST_repoloc_2026-11-17-17-23-05` | 410426c9-d834-49ff-8799-cae019634515 | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 100 | `Static_All_In_One_2026-11-23_12-24-49` | e5374e19-243b-4ef7-a758-cfea57821e6e | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 101 | `No_Auto_Start_http://10.115.88.94:3000/` | 83f1f4c3-4b19-4bad-a230-d1b8f908c8ab | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 102 | `Static_SCA_WebApp_2026-11-25_14-17-10 checked old configuration` | d0f6a606-3844-4863-bb94-d3c646521253 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 103 | `Static_All_In_One_2026-11-23_11-58-30` | 84b70839-1971-46f7-91b6-d640fe855cc5 | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 104 | `NE_FI_iFrame_http://comp-5015-1:3000/` | 85db8b3f-893a-412d-b3b2-d7c0a864c8e3 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 105 | `DAST 2026-12-3 https://demo.testfire.net` | c05f8969-210b-4081-9b37-dafae32607dc | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 106 | `User4_http://10.115.88.94:3000/` | ddd77652-c2ca-468f-9c18-dd622db65dab | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 107 | `RT_AE_iFrame_01_http://10.115.88.94:3000/` | 7b2f1c19-2177-46ec-bd9e-df95af26c393 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 108 | `Static_StdApp_2026-11-25_10-3-31` | 0392721e-973b-4d53-b6c7-dfb8ff6cebd9 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 109 | `SAST_repoloc_2026-10-29-19-49-49` | 27aa59c9-7ccf-47ff-8cb7-e749461c84d2 | c77eb298-9b34-4aef-801f-d404a6960f43 |
+| 110 | `DE2_iFrame_20 http://10.115.88.94:3000/` | 667fe6cf-0b26-4443-a5e5-e7c751724c2d | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 111 | `DAST 2026-12-2 https://demo.testfire.net` | 024b5f3b-8e93-4d38-9c34-e7dbec564d52 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 112 | `DAST 2026-08-6 net_1_` | 0c8c5886-b1fd-4516-aafc-e91ddaf561fc | e0d855ec-4ec3-4dd3-9ac1-0ea69740cc8b |
+| 113 | `DAST 2026-11-24 http://comp-5015-1:3000/` | f980235f-7e53-42a7-af1e-eadc5a1627d3 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 114 | `SASTtestcheck` | e7810d44-37f1-4897-8b6d-eb7ca78f5fca | 39c76747-8617-4e00-8ae8-096e208f72ac |
+| 115 | `NEW_DE_2026-11-18 http://comp-5015-1:3000/` | 286f8e59-8b82-4649-8bc2-ecf5f38fbfa0 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 116 | `AE_RT_FI_http://10.115.88.94:3000/` | 56e21a18-6c9a-4158-9e7f-ed29424806a0 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 117 | `Static_All_In_One_2026-11-19_8-0-28` | 3bfb710b-9619-4140-a574-eea4208e316e | ae0bcb39-4c80-4dda-a236-a13ac7e65c84 |
+| 118 | `vishalhcl-5960/AltoroJ b2c32cf52424bcb2f8b822ee9fea85cce40756e3` | 4840dd8d-c94e-42eb-9c35-ef0f10e9fe18 | 7b3f217f-988c-41d5-9e91-877353174267 |
+| 119 | `check_ephemeral_presence_scenario_public_runner` | 7cb42bf1-e0f7-46a8-bbdc-f42ab1f24117 | 7b3f217f-988c-41d5-9e91-877353174267 |
+| 120 | `BNY_DE2_http://10.115.88.94:3000/` | 85edc195-1f3d-4a49-aea0-f9769f0672c3 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 121 | `Static_WebApp_2026-11-25_9-51-51` | 37f34631-61c4-469c-b30a-fa86207cc76d | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 122 | `Static_Library_2026-11-25_9-37-21` | ca01cb11-4a69-49a6-8fa2-fb3c98459ea3 | e59ef14d-3342-47ae-8b17-21cb37a705fd |
+| 123 | `NE_FI_https://demo.testfire.net` | 0de3661a-0e9f-4857-8c8f-fd9010746b49 | ed1125b8-0e15-486b-9702-09a7e24d3efd |
+| 124 | `bitbucket-asoc-sast_20260812` | ec36d564-11b7-469c-8068-fea6e90ddfd3 | b106ec10-235a-42d6-aa0a-69c77bad4879 |
+
+**Notes**
+- Type, Created and Risk came back as "Unknown" for every scan.
+- Six scans have status "Failed": #4, #78, #92, #112 and #115, plus #78's neighbor-free case #112. To be exact, they are #4, #78, #92, #112 and #115, which is five. All other scans are "Ready".
+- Several scans report progress values above 100% (for example 10709%) and several SCA/IAST scans report 0%. These are as returned and I haven't verified them.
+- Some names repeat with different IDs, for example `SASTtestcheck` (#50, #66, #114) and `Static_StdApp_2026-11-25_10-4-44` (#57, #58).
+
+**Execution metadata**
+
+```
+Capability: scans
+Provider used: local
+Backend tool: get-scans
+Fallback: no
+Status: success
+```
