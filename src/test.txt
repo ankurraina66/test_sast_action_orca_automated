@@ -1,1 +1,5 @@
+Please invoke the HCL AppScan AI Coding Assistants tool "list-provider-tools" for the Local STDIO provider.
 
+Return the exact tool names and complete descriptions from the tool response, including input parameters and required fields if available.
+
+Do not infer descriptions from tool names. Do not execute any listed tools yet. This is only an inventory request.
