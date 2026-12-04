@@ -1,1 +1,13 @@
-Using HCL AppScan AI Coding Assistants, report the currently active provider and confirm whether the AppScan MCP connection is healthy. Do not perform any write operation or start a scan.
+The AppScan MCP connection is healthy. I ran only read-only checks, so nothing was written and no scan was started.
+
+**Active provider:** `local` (the Local STDIO backend). Routing is local first, with automatic read-only fallback to the remote provider if local becomes unavailable. Write operations never fail over automatically.
+
+**Provider health**
+- **Local:** healthy, last success at 2026-12-04 10:10:13 UTC, no failures recorded.
+- **Remote:** healthy, last success at 2026-12-04 10:10:14 UTC, no failures recorded.
+
+**Connection test**
+- **Local primary:** connected, 14 tools discovered, and the read-only application lookup succeeded.
+- **Remote fallback:** connected, 14 tools discovered, and the read-only application lookup succeeded.
+
+The test confirmed that no AppScan resources were created or modified.
