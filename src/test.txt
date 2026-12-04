@@ -1,12 +1,27 @@
-Please invoke the HCL AppScan MCP capability "issue-details" using the active Local STDIO provider.
+The `issue-details` call succeeded on the Local provider with no fallback. It was read-only, and I changed nothing.
 
-Use this explicit issue ID:
-"aaf11e5e-7fe9-f111-91f2-0022484f5045"
+**Issue details**
 
-Retrieve the details for this issue.
+| Field | Value |
+|---|---|
+| Issue type | Authentication.Credentials.Unprotected |
+| Issue ID | aaf11e5e-7fe9-f111-91f2-0022484f5045 |
+| Severity | High |
+| Status | Open |
+| Application | Unknown |
+| Scan | SmokeTest_SAST_SpringBoot_RESTful |
+| Location | `org\apache\catalina\util\ServerInfo.properties:17` |
+| Description | No description available |
+| Remediation | No remediation information available |
 
-Return the issue's available details, including its description, severity, status, location, remediation guidance, and any related identifiers, if provided by the tool.
+The tool returned no description or remediation guidance for this issue. It also returned no related identifiers, such as CWE or a rule ID. The Application field came back as "Unknown", although the earlier scan lookup tied this scan to application 4b5439c6-c18e-4c4c-b4f1-341e68a6db86 (`AppScan_Phase1_Phase2_SmokeTest`).
 
-Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+**Execution metadata**
 
-This is read-only. Do not update the issue, change the provider, or invoke any other tools.
+```
+Capability: issue-details
+Provider used: local
+Backend tool: get-issue-details
+Fallback: no
+Status: success
+```
