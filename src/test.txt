@@ -1,5 +1,25 @@
-Please invoke the HCL AppScan MCP tool get-server-info
-using the active Local STDIO provider.
+I ran `get-server-info` through the unified `appscan-server-info` capability. It routed to the Local provider with no fallback, and it only read data. I did not change the provider or modify any AppScan data.
 
-Return the complete tool response. Do not invoke any
-other tools, change the provider, or modify AppScan data.
+I did one extra tool lookup first, to load the callable wrapper for this tool.
+
+**Complete tool response**
+
+```
+AppScan MCP Server
+Version: 1.0.0
+API base URL: https://cloud.appscan.com
+Credentials configured: true
+HTTP timeout: 30000ms
+Read retry attempts: 2
+Log level: info
+```
+
+**Execution metadata**
+
+```
+Capability: server-info
+Provider used: local
+Backend tool: get-server-info
+Fallback: no
+Status: success
+```
