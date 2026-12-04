@@ -1,1 +1,12 @@
+Please invoke the unified HCL AppScan capability "scans" using the active Local provider.
 
+Use this application ID:
+"5a0bcbb2-c309-489b-badc-0112e619bce7"
+
+Retrieve scans for this application only. Do not start or create a scan.
+
+Return the scan count, scan identifiers, names, statuses and whether the result is complete, if provided.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is read-only. Do not change scan settings, change the provider, or invoke any other tools.
