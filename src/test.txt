@@ -1,1 +1,12 @@
+Please invoke the HCL AppScan MCP capability "reports" using the active Local STDIO provider.
 
+Use the read-only operation "list".
+
+Retrieve the available reports for the application:
+"5a0bcbb2-c309-489b-badc-0112e619bce7"
+
+Return the report count and available report identifiers, names, and types, if provided. State whether the result is complete, if the tool provides that information.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+This is a read-only list operation. Do not create or download reports, change the provider, or invoke any other tools.
