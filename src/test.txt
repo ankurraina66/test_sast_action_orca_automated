@@ -1,1 +1,14 @@
+Please invoke the unified HCL AppScan capability "create-application" using the active Local provider.
 
+Create a new test application with:
+
+- Name: "MCP_Tool_Test_Dec2026"
+- Description: "Temporary application created to validate the AppScan MCP create-application capability"
+
+I explicitly approve creating this test application.
+
+Return the created application's name and ID, and any other fields returned.
+
+Return execution metadata: provider used, backend tool name, fallback status, and execution status.
+
+Do not create a scan, add assets, or perform any other operation. Do not change the provider.
