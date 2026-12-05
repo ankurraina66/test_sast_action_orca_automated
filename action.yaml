@@ -1,79 +1,59 @@
-name: 'HCL AppScan Static Analyzer'
-description: 'Scan for security issues in code'
-branding:
-  color: 'blue'
-  icon: 'lock'  
-inputs:
-  asoc_key:
-    description: 'API key for connecting to the AppScan service.'
-    required: true
-  asoc_secret:
-    description: 'Secret for connecting to the AppScan service.'
-    required: true
-  service_url:
-    description: 'The url of the AppScan service.'
-    required: false
-  acceptssl:
-    description: 'Allow connections to a service with an untrusted certificate. Recommended for testing purposes only.'
-    required: false
-    type: boolean
-    default: false
-  application_id:
-    description: 'The application id where your scan will appear.'
-    required: true
-  scan_name:
-    description: 'The name of the scan created in the AppScan service.'
-    required: false
-  personal_scan:
-    description: 'Make the scan a personal scan.'
-    required: false
-    type: boolean
-    default: false
-  static_analysis_only:
-    description: 'Only run static analysis. Do not run SCA (Software Composition Analysis).'
-    required: false
-    type: boolean
-    default: false
-  open_source_only:
-    description: 'Only run SCA (Software Composition Analysis). Do not run static analysis.'
-    required: false
-    type: boolean
-    default: false
-  secrets_only:
-    description: 'Only scan for secrets. Do not run static analysis or software composition analysis.'
-    required: false
-    type: boolean
-    default: false
-  scan_build_outputs:
-    description: 'By default only source code files will be analyzed. Enabling this option will result in build output files for Java and .NET to be analyzed (.jar/.war/.ear/.dll/.exe). Additionally, Maven, Gradle, and Visual Studio solutions will be built if the build environment is available.'
-    required: false
-    type: boolean
-    default: false
-  wait_for_analysis:
-    description: 'By default this action will initiate the scan in the AppScan service, but it will not wait for analysis to complete. Enabling this option will cause the action to wait for analysis to complete. Note that this will cause the action to run longer.'
-    required: false
-    type: boolean
-    default: false
-  analysis_timeout_minutes:
-    description: 'If wait_for_analysis is true, the number of minutes to wait for analysis to complete. The default is 30 minutes.'
-    required: false
-    default: 30
-  fail_for_noncompliance:
-    description: 'If wait_for_analysis is true, fail the job if any non-compliant issues are found in the scan.'
-    required: false
-    type: boolean
-    default: false
-  failure_threshold:
-    description: 'If fail_for_noncompliance is enabled, the severity that indicates a failure. Lesser severities will not be considered a failure. For example, if failure_threshold is set to Medium, Informational and/or Low severity issues will not cause a failure. Medium, High, and/or Critical issues will cause a failure.'
-    required: false
-    type: choice
-    default: 'Low'
-    options:
-    - Informational
-    - Low
-    - Medium
-    - High
-    - Critical
-runs:
-  using: 'node24'
-  main: 'src/main.js'
+PS C:\Users\ankur.raina\claude_poc_update\hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix4\hcl-appscan-ai-option-a-source-alpha12> npm run release
+
+> hcl-appscan-ai-coding-assistants@1.0.0-alpha.12 release
+> node scripts/release.mjs
+
+
+[1/10] Clean install of locked development dependencies
+
+added 137 packages, and audited 138 packages in 6s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+[2/10] Audit dependencies (fail on any reported vulnerability)
+# npm audit report
+
+cross-spawn  7.0.0 - 7.1.0
+Severity: high
+cross-spawn: Command injection on Windows when the command is not a plain program name or path - https://github.com/advisories/GHSA-w3gc-668g-rf8f
+fix available via `npm audit fix`
+node_modules/cross-spawn
+  @modelcontextprotocol/sdk
+  Depends on vulnerable versions of cross-spawn
+  node_modules/@modelcontextprotocol/sdk
+
+2 high severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node.exe C:\Users\ankur.raina\Downloads\spring-tools-for-eclipse\sts-5.0.1.RELEASE\.node\node-v22.21.1-win-x64\node_modules\npm\bin\npm-cli.js audit --audit-level=low
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at npm (file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix4/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:38:5)
+    at file:///C:/Users/ankur.raina/claude_poc_update/hcl-appscan-ai-option-a-source-alpha12-default-asset-group-fix4/hcl-appscan-ai-option-a-source-alpha12/scripts/release.mjs:49:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 9856,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.21.1
