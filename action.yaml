@@ -1,49 +1,243 @@
-Project analysis
-Static source evidence returned by the analyzer.
+cope of complete test cases generated:
 
-Files inventoried
-81
-Source snapshot
+Generated test specifications
+Specifications are not counted as executed tests.
+
+Test cases specified
+33
+Source version
 2026-12-17T07-23-59.681065600Z
-Languages
-HTML
-Java
-JavaScript
-Frameworks
-Build systems
-Gradle/Maven
-API candidates (4)
-Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
-Business_Management_Project-master\src\main\java\com\business\controllers\HomeController.java
-Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
-Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
-Static findings (7)
-MEDIUM · Possible state-changing GET route
-GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections.
+AT-TC-0001 · Verify API route behavior in Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+api / HIGH / SPECIFICATION_ONLY
+Confirm successful response, expected schema, authorization and invalid-input behavior after the route and HTTP method are reviewed.
 
-Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java · confidence LOW
-MEDIUM · Possible state-changing GET route
-GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0002 · Verify API validation and error handling in Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+api / HIGH / SPECIFICATION_ONLY
+Exercise missing, malformed and boundary inputs; assert documented error status and response contract.
 
-Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java · confidence LOW
-MEDIUM · Possible state-changing GET route
-GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0003 · Verify API route behavior in Business_Management_Project-master\src\main\java\com\business\controllers\HomeController.java
+api / HIGH / SPECIFICATION_ONLY
+Confirm successful response, expected schema, authorization and invalid-input behavior after the route and HTTP method are reviewed.
 
-Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java · confidence LOW
-HIGH · Possible plaintext password handling
-Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\HomeController.java
+Approve
+Reject
+AT-TC-0004 · Verify API validation and error handling in Business_Management_Project-master\src\main\java\com\business\controllers\HomeController.java
+api / HIGH / SPECIFICATION_ONLY
+Exercise missing, malformed and boundary inputs; assert documented error status and response contract.
 
-Business_Management_Project-master\src\main\java\com\business\entities\Admin.java · confidence LOW
-HIGH · Possible plaintext password handling
-Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\HomeController.java
+Approve
+Reject
+AT-TC-0005 · Verify API route behavior in Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+api / HIGH / SPECIFICATION_ONLY
+Confirm successful response, expected schema, authorization and invalid-input behavior after the route and HTTP method are reviewed.
 
-Business_Management_Project-master\src\main\java\com\business\entities\User.java · confidence LOW
-HIGH · Possible plaintext password handling
-Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+Approve
+Reject
+AT-TC-0006 · Verify API validation and error handling in Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+api / HIGH / SPECIFICATION_ONLY
+Exercise missing, malformed and boundary inputs; assert documented error status and response contract.
 
-Business_Management_Project-master\src\main\java\com\business\loginCredentials\AdminLogin.java · confidence LOW
-HIGH · Possible plaintext password handling
-Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+Approve
+Reject
+AT-TC-0007 · Verify API route behavior in Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+api / HIGH / SPECIFICATION_ONLY
+Confirm successful response, expected schema, authorization and invalid-input behavior after the route and HTTP method are reviewed.
 
-Business_Management_Project-master\src\main\java\com\business\loginCredentials\UserLogin.java · confidence LOW
-Static discovery is heuristic. Confirm detected frameworks, routes and entry points before generating executable tests.
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+Approve
+Reject
+AT-TC-0008 · Verify API validation and error handling in Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+api / HIGH / SPECIFICATION_ONLY
+Exercise missing, malformed and boundary inputs; assert documented error status and response contract.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+Approve
+Reject
+AT-TC-0009 · Run existing HTML regression suite
+regression / HIGH / MANUAL_RUNNER_CONFIGURATION
+Discover and execute the repository's existing test suite using its verified project-native runner.
+
+Evidence: HTML
+Approve
+Reject
+AT-TC-0010 · Run existing Java regression suite
+regression / HIGH / MANUAL_RUNNER_CONFIGURATION
+Discover and execute the repository's existing test suite using its verified project-native runner.
+
+Evidence: Java
+Approve
+Reject
+AT-TC-0011 · Run existing JavaScript regression suite
+regression / HIGH / MANUAL_RUNNER_CONFIGURATION
+Discover and execute the repository's existing test suite using its verified project-native runner.
+
+Evidence: JavaScript
+Approve
+Reject
+AT-TC-0012 · Review: Possible state-changing GET route
+security / MEDIUM / SPECIFICATION_ONLY
+GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0013 · Review: Possible state-changing GET route
+security / MEDIUM / SPECIFICATION_ONLY
+GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+Approve
+Reject
+AT-TC-0014 · Review: Possible state-changing GET route
+security / MEDIUM / SPECIFICATION_ONLY
+GET-mapped code appears to contain delete/remove behaviour. Verify HTTP method semantics and CSRF protections. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+Approve
+Reject
+AT-TC-0015 · Review: Possible plaintext password handling
+security / HIGH / SPECIFICATION_ONLY
+Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\entities\Admin.java
+Approve
+Reject
+AT-TC-0016 · Review: Possible plaintext password handling
+security / HIGH / SPECIFICATION_ONLY
+Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\entities\User.java
+Approve
+Reject
+AT-TC-0017 · Review: Possible plaintext password handling
+security / HIGH / SPECIFICATION_ONLY
+Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\loginCredentials\AdminLogin.java
+Approve
+Reject
+AT-TC-0018 · Review: Possible plaintext password handling
+security / HIGH / SPECIFICATION_ONLY
+Password-related code appears without an obvious password encoder in this file. Review the complete authentication flow. Validate the suspected issue with a focused test and manual code review.
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\loginCredentials\UserLogin.java
+Approve
+Reject
+AT-TC-0019 · Detect state‑changing GET on deleteAdmin endpoint
+security / HIGH / AI_REVIEW_REQUIRED
+Ensure the GET /deleteAdmin/{id} route is protected against CSRF and uses proper HTTP method semantics for deletion
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0020 · Detect state‑changing GET on deleteProduct endpoint
+security / HIGH / AI_REVIEW_REQUIRED
+Verify that GET /deleteProduct/{productId} does not perform a delete operation without appropriate safeguards
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+Approve
+Reject
+AT-TC-0021 · Detect state‑changing GET on updatingAdmin endpoint
+security / HIGH / AI_REVIEW_REQUIRED
+Confirm that GET /updatingAdmin/{id} does not modify admin data without proper method protection
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0022 · Detect state‑changing GET on updatingUser endpoint
+security / HIGH / AI_REVIEW_REQUIRED
+Check that GET /updatingUser/{id} does not perform user updates without appropriate HTTP method and CSRF protection
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+Approve
+Reject
+AT-TC-0023 · Validate password handling in entity classes
+security / HIGH / AI_REVIEW_REQUIRED
+Review Admin and User entity classes for plaintext password storage and ensure proper encoding is applied
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\entities\Admin.java
+Approve
+Reject
+AT-TC-0024 · Validate password handling in login credential classes
+security / HIGH / AI_REVIEW_REQUIRED
+Inspect AdminLogin and UserLogin classes for secure password processing and absence of plaintext handling
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\loginCredentials\AdminLogin.java
+Approve
+Reject
+AT-TC-0025 · Admin login success redirects to admin services
+functional / MEDIUM / AI_REVIEW_REQUIRED
+When valid admin credentials are submitted, the controller should redirect to /admin/services
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0026 · User login success populates model and redirects to BuyProduct
+functional / MEDIUM / AI_REVIEW_REQUIRED
+Validate that a successful user login adds orders and user name to the model and returns the BuyProduct view
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0027 · Product search handling for existing and missing products
+functional / MEDIUM / AI_REVIEW_REQUIRED
+Ensure the search handler returns appropriate messages and model attributes based on whether the product is found
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0028 · Order processing calculates total amount correctly
+functional / MEDIUM / AI_REVIEW_REQUIRED
+Confirm that orderHandler computes total amount using Logic.countTotal, sets order fields, saves the order, and returns Order_success view with amount in model
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0029 · Add admin via POST redirects to admin services
+functional / LOW / AI_REVIEW_REQUIRED
+Posting to /addingAdmin should persist the admin and redirect to /admin/services
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0030 · Product CRUD operations work as expected
+functional / LOW / AI_REVIEW_REQUIRED
+Validate adding, updating, and deleting products through /addingProduct, /updatingProduct/{productId}, and /deleteProduct/{productId} endpoints
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\ProductController.java
+Approve
+Reject
+AT-TC-0031 · User CRUD operations work as expected
+functional / LOW / AI_REVIEW_REQUIRED
+Validate adding, updating, and deleting users via /addingUser, /updatingUser/{id}, and /deleteUser/{id} endpoints
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\UserController.java
+Approve
+Reject
+AT-TC-0032 · Admin services page displays required collections
+ui / LOW / AI_REVIEW_REQUIRED
+The view rendered by /admin/services should contain lists of users, admins, products, and orders in the model
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+AT-TC-0033 · Order handler integrates with OrderServices and Logic
+integration / MEDIUM / AI_REVIEW_REQUIRED
+Test that orderHandler interacts with OrderServices.saveOrder and Logic.countTotal to persist order data correctly
+
+Evidence: Business_Management_Project-master\src\main\java\com\business\controllers\AdminController.java
+Approve
+Reject
+Some cases still require review. Approve or reject each suggestion before using it as an accepted suite.
+
+Includes AI suggestions grounded to existing source files. Review before implementation; specifications are not executed tests.
