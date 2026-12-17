@@ -1,7 +1,12 @@
-PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64> .\scripts\start.ps1
-ConvertTo-SecureString: C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64\scripts\start.ps1:29
-Line |
-  29 |      $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
-     |                                               ~~~~~~~~~~~~~~~~~~~~~~
-     | The input string ' ' was not in a correct format.
-PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64>
+same again, try and fix the issue properly:
+
+PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64> .\start.bat
+ConvertTo-SecureString : The 'ConvertTo-SecureString' command was found in the module 'Microsoft.PowerShell.Security', but the module could not be loaded.
+For more information, run 'Import-Module Microsoft.PowerShell.Security'.
+At C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64\scripts\start.ps1:29 char:46
++     $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
++                                              ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ConvertTo-SecureString:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
+
+Press any key to continue . . .
