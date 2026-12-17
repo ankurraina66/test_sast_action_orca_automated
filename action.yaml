@@ -1,65 +1,88 @@
-Windows PowerShell
-Copyright (C) Microsoft Corporation. All rights reserved.
+configure-cloud-key
 
-Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+$ErrorActionPreference = "Stop"
+$secureKey = Read-Host "Enter your Groq or other OpenAI-compatible API key" -AsSecureString
+if ($secureKey.Length -lt 10) { throw "The API key looks too short; no key was saved." }
+$directory = Join-Path $env:APPDATA "AutoTestAI"
+New-Item -ItemType Directory -Force -Path $directory | Out-Null
+$path = Join-Path $directory "cloud-api-key.dpapi"
+$secureKey | ConvertFrom-SecureString | Set-Content -Path $path -Encoding ASCII
+Write-Host "Cloud API key saved encrypted for the current Windows user." -ForegroundColor Green
+Write-Host "The key is outside the AutoTest AI package and will not be included in release ZIPs."
 
-PS C:\Users\ankur.raina\Downloads\automated_test_framework\autotest-ai> powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
-== AutoTest AI 1.0.0 release build ==
-[1/6] Building frontend...
+*******************************************************************************************************************************************
+start
 
-added 70 packages in 2m
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$java = Join-Path $root "runtime\bin\java.exe"
+if (-not (Test-Path $java)) { throw "Bundled Java runtime is missing. Rebuild the package with runtime download enabled." }
+New-Item -ItemType Directory -Force -Path (Join-Path $root "logs"),(Join-Path $root "data"),(Join-Path $root "workspace") | Out-Null
+$pidFile = Join-Path $root "data\autotest-ai.pid"
+if (Test-Path $pidFile) {
+    $oldPid = [int](Get-Content $pidFile -Raw)
+    if (Get-Process -Id $oldPid -ErrorAction SilentlyContinue) {
+        Write-Host "AutoTest AI already appears to be running (PID $oldPid)."
+        Start-Process "http://localhost:8080"
+        exit 0
+    }
+    Remove-Item $pidFile -Force
+}
+$envFile = Join-Path $root "config\autotest-ai.env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith("#") -and $line.Contains("=")) {
+            $pair = $line.Split("=",2)
+            [Environment]::SetEnvironmentVariable($pair[0].Trim(),$pair[1].Trim(),"Process")
+        }
+    }
+}
+# Load the cloud API key from a DPAPI-protected file scoped to this Windows user.
+$keyFile = Join-Path $env:APPDATA "AutoTestAI\cloud-api-key.dpapi"
+if (Test-Path $keyFile) {
+    $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
+    try { $env:AUTOTEST_CLOUD_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+}
+$env:SPRING_DATASOURCE_URL = "jdbc:h2:file:$($root -replace '\\','/')/data/autotest-ai;AUTO_SERVER=TRUE"
+$env:AUTOTEST_WORKSPACE_ROOT = Join-Path $root "workspace\projects"
+$env:SERVER_PORT = "8080"
+$stdout = Join-Path $root "logs\stdout.log"
+$stderr = Join-Path $root "logs\stderr.log"
+$p = Start-Process -FilePath $java -ArgumentList @("-jar",(Join-Path $root "app\autotest-ai.jar")) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+Set-Content -Path $pidFile -Value $p.Id
+$ready = $false
+for ($i=0; $i -lt 60; $i++) {
+    Start-Sleep -Seconds 2
+    if (-not (Get-Process -Id $p.Id -ErrorAction SilentlyContinue)) { break }
+    try {
+        $health = Invoke-RestMethod -Uri "http://localhost:8080/actuator/health" -TimeoutSec 2
+        if ($health.status -eq "UP") { $ready = $true; break }
+    } catch {}
+}
+if (-not $ready) {
+    if (Get-Process -Id $p.Id -ErrorAction SilentlyContinue) { Stop-Process -Id $p.Id -Force }
+    Remove-Item $pidFile -Force -ErrorAction SilentlyContinue
+    throw "AutoTest AI did not become healthy. Inspect logs\stdout.log and logs\stderr.log."
+}
+Write-Host "AutoTest AI is running at http://localhost:8080" -ForegroundColor Green
+Start-Process "http://localhost:8080"
+*******************************************************************************************************************************************
 
-> autotest-ai-frontend@1.0.0 build
-> tsc -b && vite build
+Stop
 
-vite v6.3.5 building for production...
-✓ 1580 modules transformed.
-dist/index.html                   0.40 kB │ gzip:  0.28 kB
-dist/assets/index-CoomJomd.css    7.02 kB │ gzip:  2.24 kB
-dist/assets/index-CGkmfu20.js   215.94 kB │ gzip: 66.06 kB
-✓ built in 9.93s
-[2/6] Running backend tests and packaging UI into Spring Boot JAR...
-[INFO] Scanning for projects...
-[INFO]
-[INFO] -------------------< com.autotestai:autotest-ai-api >-------------------
-[INFO] Building autotest-ai-api 0.1.0
-[INFO]   from pom.xml
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO]
-[INFO] --- clean:3.4.1:clean (default-clean) @ autotest-ai-api ---
-[INFO]
-[INFO] --- resources:3.3.1:resources (default-resources) @ autotest-ai-api ---
-[INFO] Copying 2 resources from src\main\resources to target\classes
-[INFO] Copying 3 resources from ..\frontend\dist to target\classes\static
-[INFO]
-[INFO] --- compiler:3.14.0:compile (default-compile) @ autotest-ai-api ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 27 source files with javac [debug parameters release 21] to target\classes
-[INFO] Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-[INFO] -------------------------------------------------------------
-[ERROR] COMPILATION ERROR :
-[INFO] -------------------------------------------------------------
-[ERROR] /C:/Users/ankur.raina/Downloads/automated_test_framework/autotest-ai/backend/src/main/java/com/autotestai/reporting/ReportService.java:[31,167] incompatible types: java.lang.Object cannot be converted to java.nio.file.Path
-[INFO] 1 error
-[INFO] -------------------------------------------------------------
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD FAILURE
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time:  31.569 s
-[INFO] Finished at: 2026-12-16T12:54:11+05:30
-[INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.0:compile (default-compile) on project autotest-ai-api: Compilation failure
-[ERROR] /C:/Users/ankur.raina/Downloads/automated_test_framework/autotest-ai/backend/src/main/java/com/autotestai/reporting/ReportService.java:[31,167] incompatible types: java.lang.Object cannot be converted to java.nio.file.Path
-[ERROR] -> [Help 1]
-[ERROR]
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR]
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
-mvn failed with exit code 1.
-At C:\Users\ankur.raina\Downloads\automated_test_framework\autotest-ai\scripts\build-release.ps1:26 char:36
-+ ... CODE -ne 0) { throw "$Command failed with exit code $LASTEXITCODE." }
-+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : OperationStopped: (mvn failed with exit code 1.:String) [], RuntimeException
-    + FullyQualifiedErrorId : mvn failed with exit code 1.
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$pidFile = Join-Path $root "data\autotest-ai.pid"
+if (-not (Test-Path $pidFile)) { Write-Host "AutoTest AI is not running."; exit 0 }
+$processId = [int](Get-Content $pidFile -Raw)
+$p = Get-Process -Id $processId -ErrorAction SilentlyContinue
+if ($p) {
+    Stop-Process -Id $processId
+    try { Wait-Process -Id $processId -Timeout 15 -ErrorAction SilentlyContinue } catch {}
+    if (Get-Process -Id $processId -ErrorAction SilentlyContinue) { Stop-Process -Id $processId -Force }
+}
+Remove-Item $pidFile -Force -ErrorAction SilentlyContinue
+Write-Host "AutoTest AI stopped."
