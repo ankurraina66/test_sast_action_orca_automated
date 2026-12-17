@@ -1,16 +1,51 @@
-PowerShell 7.6.0-rc.1
-
-   A new PowerShell stable release is available: v7.7.1
-   Upgrade now, or check out the release page at:
-     https://aka.ms/PowerShell-Release?tag=v7.7.1
-
-PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64> .\start.bat
-ConvertTo-SecureString : The 'ConvertTo-SecureString' command was found in the module 'Microsoft.PowerShell.Security',
-but the module could not be loaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.
-At C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64\scripts\start.ps1:29 char:46
-+     $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
-+                                              ~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (ConvertTo-SecureString:String) [], ParentContainsErrorRecordException
-    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
-
-Press any key to continue . . .
+PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64> Import-Module Microsoft.Powershell.Security -Force -Verbose
+VERBOSE: Loading module from path 'C:\program files\powershell\7-preview\Modules\Microsoft.Powershell.Security\Microsoft.Powershell.Security.psd1'.
+VERBOSE: Loading 'Assembly' from path 'C:\program files\powershell\7-preview\Modules\Microsoft.Powershell.Security\Microsoft.PowerShell.Security.dll'.
+VERBOSE: Loading 'TypesToProcess' from path 'C:\program files\powershell\7-preview\Modules\Microsoft.Powershell.Security\Security.types.ps1xml'.
+VERBOSE: Loading module from path 'C:\Program Files\PowerShell\7-preview\Microsoft.PowerShell.Security.dll'.
+VERBOSE: Importing cmdlet 'Get-Acl'.
+VERBOSE: Importing cmdlet 'Set-Acl'.
+VERBOSE: Importing cmdlet 'New-FileCatalog'.
+VERBOSE: Importing cmdlet 'Test-FileCatalog'.
+VERBOSE: Importing cmdlet 'Get-PfxCertificate'.
+VERBOSE: Importing cmdlet 'Protect-CmsMessage'.
+VERBOSE: Importing cmdlet 'Get-CmsMessage'.
+VERBOSE: Importing cmdlet 'Unprotect-CmsMessage'.
+VERBOSE: Importing cmdlet 'Get-Credential'.
+VERBOSE: Importing cmdlet 'Get-ExecutionPolicy'.
+VERBOSE: Importing cmdlet 'Set-ExecutionPolicy'.
+VERBOSE: Importing cmdlet 'ConvertFrom-SecureString'.
+VERBOSE: Importing cmdlet 'ConvertTo-SecureString'.
+VERBOSE: Importing cmdlet 'Get-AuthenticodeSignature'.
+VERBOSE: Importing cmdlet 'Set-AuthenticodeSignature'.
+VERBOSE: Exporting cmdlet 'Get-Acl'.
+VERBOSE: Exporting cmdlet 'Set-Acl'.
+VERBOSE: Exporting cmdlet 'New-FileCatalog'.
+VERBOSE: Exporting cmdlet 'Test-FileCatalog'.
+VERBOSE: Exporting cmdlet 'Get-PfxCertificate'.
+VERBOSE: Exporting cmdlet 'Protect-CmsMessage'.
+VERBOSE: Exporting cmdlet 'Get-CmsMessage'.
+VERBOSE: Exporting cmdlet 'Unprotect-CmsMessage'.
+VERBOSE: Exporting cmdlet 'Get-Credential'.
+VERBOSE: Exporting cmdlet 'Get-ExecutionPolicy'.
+VERBOSE: Exporting cmdlet 'Set-ExecutionPolicy'.
+VERBOSE: Exporting cmdlet 'ConvertFrom-SecureString'.
+VERBOSE: Exporting cmdlet 'ConvertTo-SecureString'.
+VERBOSE: Exporting cmdlet 'Get-AuthenticodeSignature'.
+VERBOSE: Exporting cmdlet 'Set-AuthenticodeSignature'.
+VERBOSE: Importing cmdlet 'ConvertFrom-SecureString'.
+VERBOSE: Importing cmdlet 'ConvertTo-SecureString'.
+VERBOSE: Importing cmdlet 'Get-Acl'.
+VERBOSE: Importing cmdlet 'Get-AuthenticodeSignature'.
+VERBOSE: Importing cmdlet 'Get-CmsMessage'.
+VERBOSE: Importing cmdlet 'Get-Credential'.
+VERBOSE: Importing cmdlet 'Get-ExecutionPolicy'.
+VERBOSE: Importing cmdlet 'Get-PfxCertificate'.
+VERBOSE: Importing cmdlet 'New-FileCatalog'.
+VERBOSE: Importing cmdlet 'Protect-CmsMessage'.
+VERBOSE: Importing cmdlet 'Set-Acl'.
+VERBOSE: Importing cmdlet 'Set-AuthenticodeSignature'.
+VERBOSE: Importing cmdlet 'Set-ExecutionPolicy'.
+VERBOSE: Importing cmdlet 'Test-FileCatalog'.
+VERBOSE: Importing cmdlet 'Unprotect-CmsMessage'.
+PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64>
