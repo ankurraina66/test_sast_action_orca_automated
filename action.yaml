@@ -1,88 +1,16 @@
-configure-cloud-key
+PowerShell 7.6.0-rc.1
 
-$ErrorActionPreference = "Stop"
-$secureKey = Read-Host "Enter your Groq or other OpenAI-compatible API key" -AsSecureString
-if ($secureKey.Length -lt 10) { throw "The API key looks too short; no key was saved." }
-$directory = Join-Path $env:APPDATA "AutoTestAI"
-New-Item -ItemType Directory -Force -Path $directory | Out-Null
-$path = Join-Path $directory "cloud-api-key.dpapi"
-$secureKey | ConvertFrom-SecureString | Set-Content -Path $path -Encoding ASCII
-Write-Host "Cloud API key saved encrypted for the current Windows user." -ForegroundColor Green
-Write-Host "The key is outside the AutoTest AI package and will not be included in release ZIPs."
+   A new PowerShell stable release is available: v7.7.1
+   Upgrade now, or check out the release page at:
+     https://aka.ms/PowerShell-Release?tag=v7.7.1
 
-*******************************************************************************************************************************************
-start
+PS C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64> .\start.bat
+ConvertTo-SecureString : The 'ConvertTo-SecureString' command was found in the module 'Microsoft.PowerShell.Security',
+but the module could not be loaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.
+At C:\Users\ankur.raina\Downloads\ai-test-build\AutoTestAI-1.0.0-windows-x64\scripts\start.ps1:29 char:46
++     $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
++                                              ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ConvertTo-SecureString:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
 
-$ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
-$java = Join-Path $root "runtime\bin\java.exe"
-if (-not (Test-Path $java)) { throw "Bundled Java runtime is missing. Rebuild the package with runtime download enabled." }
-New-Item -ItemType Directory -Force -Path (Join-Path $root "logs"),(Join-Path $root "data"),(Join-Path $root "workspace") | Out-Null
-$pidFile = Join-Path $root "data\autotest-ai.pid"
-if (Test-Path $pidFile) {
-    $oldPid = [int](Get-Content $pidFile -Raw)
-    if (Get-Process -Id $oldPid -ErrorAction SilentlyContinue) {
-        Write-Host "AutoTest AI already appears to be running (PID $oldPid)."
-        Start-Process "http://localhost:8080"
-        exit 0
-    }
-    Remove-Item $pidFile -Force
-}
-$envFile = Join-Path $root "config\autotest-ai.env"
-if (Test-Path $envFile) {
-    Get-Content $envFile | ForEach-Object {
-        $line = $_.Trim()
-        if ($line -and -not $line.StartsWith("#") -and $line.Contains("=")) {
-            $pair = $line.Split("=",2)
-            [Environment]::SetEnvironmentVariable($pair[0].Trim(),$pair[1].Trim(),"Process")
-        }
-    }
-}
-# Load the cloud API key from a DPAPI-protected file scoped to this Windows user.
-$keyFile = Join-Path $env:APPDATA "AutoTestAI\cloud-api-key.dpapi"
-if (Test-Path $keyFile) {
-    $secureKey = Get-Content $keyFile -Raw | ConvertTo-SecureString
-    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
-    try { $env:AUTOTEST_CLOUD_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
-    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
-}
-$env:SPRING_DATASOURCE_URL = "jdbc:h2:file:$($root -replace '\\','/')/data/autotest-ai;AUTO_SERVER=TRUE"
-$env:AUTOTEST_WORKSPACE_ROOT = Join-Path $root "workspace\projects"
-$env:SERVER_PORT = "8080"
-$stdout = Join-Path $root "logs\stdout.log"
-$stderr = Join-Path $root "logs\stderr.log"
-$p = Start-Process -FilePath $java -ArgumentList @("-jar",(Join-Path $root "app\autotest-ai.jar")) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
-Set-Content -Path $pidFile -Value $p.Id
-$ready = $false
-for ($i=0; $i -lt 60; $i++) {
-    Start-Sleep -Seconds 2
-    if (-not (Get-Process -Id $p.Id -ErrorAction SilentlyContinue)) { break }
-    try {
-        $health = Invoke-RestMethod -Uri "http://localhost:8080/actuator/health" -TimeoutSec 2
-        if ($health.status -eq "UP") { $ready = $true; break }
-    } catch {}
-}
-if (-not $ready) {
-    if (Get-Process -Id $p.Id -ErrorAction SilentlyContinue) { Stop-Process -Id $p.Id -Force }
-    Remove-Item $pidFile -Force -ErrorAction SilentlyContinue
-    throw "AutoTest AI did not become healthy. Inspect logs\stdout.log and logs\stderr.log."
-}
-Write-Host "AutoTest AI is running at http://localhost:8080" -ForegroundColor Green
-Start-Process "http://localhost:8080"
-*******************************************************************************************************************************************
-
-Stop
-
-$ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
-$pidFile = Join-Path $root "data\autotest-ai.pid"
-if (-not (Test-Path $pidFile)) { Write-Host "AutoTest AI is not running."; exit 0 }
-$processId = [int](Get-Content $pidFile -Raw)
-$p = Get-Process -Id $processId -ErrorAction SilentlyContinue
-if ($p) {
-    Stop-Process -Id $processId
-    try { Wait-Process -Id $processId -Timeout 15 -ErrorAction SilentlyContinue } catch {}
-    if (Get-Process -Id $processId -ErrorAction SilentlyContinue) { Stop-Process -Id $processId -Force }
-}
-Remove-Item $pidFile -Force -ErrorAction SilentlyContinue
-Write-Host "AutoTest AI stopped."
+Press any key to continue . . .
